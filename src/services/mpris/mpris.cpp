@@ -231,6 +231,27 @@ void Mpris::setCurrent(MprisPlayer* player) {
     emit currentChanged();
 }
 
+MprisPlayer* Mpris::controlTarget(const QString& action) const {
+    const auto can = [&action](const MprisPlayer* p) {
+        if (!p)
+            return false;
+        if (action == u"next")
+            return p->canGoNext();
+        if (action == u"previous")
+            return p->canGoPrevious();
+        return p->canControl();
+    };
+    if (can(m_current))
+        return m_current;
+    for (const bool needPlaying : {true, false}) {
+        for (const auto& p : m_players) {
+            if (p && p != m_current && can(p) && (!needPlaying || p->playing()))
+                return p;
+        }
+    }
+    return m_current;
+}
+
 void Mpris::onNameOwnerChanged(const QString& name, const QString& oldOwner,
                                const QString& newOwner) {
     if (!name.startsWith(QLatin1String("org.mpris.MediaPlayer2.")))

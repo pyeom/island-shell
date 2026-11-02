@@ -74,6 +74,8 @@ signals:
     void settingsPageRequested(const QString& page, const QVariantMap& args);
     void wallpaperRandomRequested();
     void reloadRequested();
+    // A media key or `islandctl media` acted on Mpris.current.
+    void mediaControlled(const QString& action);
     void dndChanged();
 
 private:

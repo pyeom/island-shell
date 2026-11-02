@@ -6,6 +6,9 @@ listed here.
 ## Unreleased
 
 ### Added
+- Media keys (`keybinds.media_*`, `islandctl media`) expand the island on
+  the focused monitor with the player they acted on, for 4 s, and the
+  matching button pulses. Not in fullscreen with `fullscreen = "hide"`.
 - System tray (`islandctl tray`, a tile in quick settings, `keybinds.tray`):
   StatusNotifierItem icons of Discord, Steam, nm-applet and other apps,
   with their dbusmenu menus inside the island, as a list with the apps
@@ -97,6 +100,9 @@ listed here.
   and volume binds work on the lock screen.
 
 ### Fixed
+- Next and previous did nothing while a browser video was the newest
+  player: they now go to another player that can skip (a playing one
+  first), and the island switches to it (`Mpris.controlTarget`).
 - Screenshots use grim and slurp directly instead of hyprshot. Without
   hyprshot installed, the first screenshot failed and every later one was
   refused as "already in progress".

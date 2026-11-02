@@ -116,6 +116,10 @@ public:
     QList<MprisPlayer*> players() const;
     MprisPlayer* current() const { return m_current; }
     Q_INVOKABLE void setCurrent(island::MprisPlayer* player);
+    // Who a "play-pause" | "next" | "previous" key goes to: `current`, or
+    // when it cannot do that (a browser video cannot skip), another player
+    // that can, a playing one first.
+    MprisPlayer* controlTarget(const QString& action) const;
 
 signals:
     void playersChanged();

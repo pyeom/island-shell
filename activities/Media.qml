@@ -10,11 +10,17 @@ Activity {
     readonly property var player: Mpris.current
     readonly property bool playing: !!player && player.playing
     property bool recentlyPaused: false
+    // Last media key ("play-pause" | "next" | "previous") and when, so the
+    // panel can show which one was pressed.
+    property string lastAction: ""
+    property double lastActionAt: 0
+    // Keeps the activity up while a key's effect arrives over D-Bus.
+    property bool controlled: false
 
     name: "media"
     ambient: true
     priority: 40
-    active: !!player && (playing || recentlyPaused)
+    active: !!player && (playing || recentlyPaused || controlled)
 
     onPlayingChanged: {
         recentlyPaused = !playing && !!player
@@ -25,6 +31,22 @@ Activity {
     property Timer _pauseTimer: Timer {
         interval: 5 * 60 * 1000
         onTriggered: root.recentlyPaused = false
+    }
+
+    property Timer _controlledTimer: Timer {
+        interval: 5000
+        onTriggered: root.controlled = false
+    }
+
+    // Runs before the island expands (it waits with Qt.callLater).
+    property Connections _keys: Connections {
+        target: ShellControl
+        function onMediaControlled(action: string) {
+            root.lastAction = action
+            root.lastActionAt = Date.now()
+            root.controlled = true
+            root._controlledTimer.restart()
+        }
     }
 
     component Art: Rectangle {
@@ -68,6 +90,10 @@ Activity {
     minimal: Component { Art { size: 20 } }
 
     expanded: Component {
-        MediaPanel { player: root.player }
+        MediaPanel {
+            player: root.player
+            lastAction: root.lastAction
+            lastActionAt: root.lastActionAt
+        }
     }
 }

@@ -1,7 +1,9 @@
-"""Fake MPRIS player for tests: fakeplayer.py [SECONDS] (default 20).
+"""Fake MPRIS player for tests: fakeplayer.py [SECONDS] [NAME] [--no-skip].
 
-Owns org.mpris.MediaPlayer2.fake, plays "Clair de Lune" at 1:35, and prints
-PlayPause / Next / Previous calls.
+Owns org.mpris.MediaPlayer2.NAME (default "fake"), plays "Clair de Lune" at
+1:35, and prints PlayPause / Next / Previous calls. Next and Previous move
+through a few tracks. --no-skip reports CanGoNext/CanGoPrevious false, like a
+browser video.
 """
 import sys
 
@@ -12,29 +14,36 @@ from gi.repository import GLib
 
 PLAYER = "org.mpris.MediaPlayer2.Player"
 DBusGMainLoop(set_as_default=True)
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+SECONDS = int(ARGS[0]) if ARGS else 20
+NAME = ARGS[1] if len(ARGS) > 1 else "fake"
+SKIP = "--no-skip" not in sys.argv
+TRACKS = [("Clair de Lune", "Claude Debussy"), ("Gymnopedie No. 1", "Erik Satie"),
+          ("Spiegel im Spiegel", "Arvo Part")]
 
 
 class Player(dbus.service.Object):
     def __init__(self, bus):
         super().__init__(bus, "/org/mpris/MediaPlayer2")
         self.status = "Playing"
+        self.track = 0
 
     def metadata(self):
         return dbus.Dictionary({
-            "mpris:trackid": dbus.ObjectPath("/t/1"),
-            "xesam:title": "Clair de Lune",
-            "xesam:artist": dbus.Array(["Claude Debussy"], signature="s"),
+            "mpris:trackid": dbus.ObjectPath(f"/t/{self.track}"),
+            "xesam:title": TRACKS[self.track][0],
+            "xesam:artist": dbus.Array([TRACKS[self.track][1]], signature="s"),
             "mpris:length": dbus.Int64(312_000_000),
         }, signature="sv")
 
     def player(self):
         return {"PlaybackStatus": self.status, "Metadata": self.metadata(),
-                "Position": dbus.Int64(95_000_000), "Rate": 1.0, "CanGoNext": True,
-                "CanGoPrevious": True, "CanSeek": True, "CanControl": True,
+                "Position": dbus.Int64(95_000_000), "Rate": 1.0, "CanGoNext": SKIP,
+                "CanGoPrevious": SKIP, "CanSeek": True, "CanControl": True,
                 "CanPlay": True, "CanPause": True}
 
     def root(self):
-        return {"Identity": "FakePlayer", "DesktopEntry": "fake"}
+        return {"Identity": "FakePlayer" if NAME == "fake" else NAME, "DesktopEntry": NAME}
 
     @dbus.service.method("org.freedesktop.DBus.Properties", in_signature="ss", out_signature="v")
     def Get(self, interface, prop):
@@ -56,16 +65,24 @@ class Player(dbus.service.Object):
 
     @dbus.service.method(PLAYER)
     def Next(self):
-        print("Next", flush=True)
+        self.skip(1)
+        print("Next ->", TRACKS[self.track][0], flush=True)
 
     @dbus.service.method(PLAYER)
     def Previous(self):
-        print("Previous", flush=True)
+        self.skip(-1)
+        print("Previous ->", TRACKS[self.track][0], flush=True)
+
+    def skip(self, step):
+        if not SKIP:
+            return
+        self.track = (self.track + step) % len(TRACKS)
+        self.PropertiesChanged(PLAYER, {"Metadata": self.metadata()}, [])
 
 
 bus = dbus.SessionBus()
-name = dbus.service.BusName("org.mpris.MediaPlayer2.fake", bus)
+name = dbus.service.BusName(f"org.mpris.MediaPlayer2.{NAME}", bus)
 player = Player(bus)
 loop = GLib.MainLoop()
-GLib.timeout_add(int(sys.argv[1] if len(sys.argv) > 1 else 20) * 1000, loop.quit)
+GLib.timeout_add(SECONDS * 1000, loop.quit)
 loop.run()

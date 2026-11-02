@@ -347,6 +347,16 @@ Item {
         function onCollapseRequested() {
             root.collapse()
         }
+        // Media keys show the player, on this monitor only. Later, so the
+        // media activity is active (it keeps itself up on the same signal).
+        function onMediaControlled(action: string) {
+            if (!root.focused || (root.fullscreen && Config.fullscreen === "hide"))
+                return
+            Qt.callLater(() => {
+                if (root.expand(ActivityRegistry.find("media")))
+                    root.hold(4000)
+            })
+        }
     }
 
     Timer {

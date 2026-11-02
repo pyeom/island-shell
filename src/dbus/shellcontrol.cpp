@@ -113,9 +113,11 @@ void ShellControl::ShowSettings() {
 }
 
 void ShellControl::Media(const QString& action) {
-    // The player the island shows, so keys and the pill agree.
-    auto* player = Mpris::instance()->current();
+    // The player the island shows, unless it cannot do this (see
+    // Mpris::controlTarget).
     const bool known = action == u"play-pause" || action == u"next" || action == u"previous";
+    auto* mpris = Mpris::instance();
+    auto* player = known ? mpris->controlTarget(action) : nullptr;
     if (!known || !player) {
         if (calledFromDBus())
             sendErrorReply(known ? QStringLiteral("org.islandshell.Error.NoPlayer")
@@ -124,12 +126,15 @@ void ShellControl::Media(const QString& action) {
                                  : QStringLiteral("action must be play-pause, next or previous"));
         return;
     }
+    // The island then shows the player that was acted on.
+    mpris->setCurrent(player);
     if (action == u"play-pause")
         player->playPause();
     else if (action == u"next")
         player->next();
     else
         player->previous();
+    emit mediaControlled(action);
 }
 
 void ShellControl::Volume(const QString& action) {
