@@ -28,5 +28,12 @@ for v in json.load(sys.stdin).values():
                 print(l['x'], l['w']); raise SystemExit
 " 2>/dev/null)
 
+# nested_exec CMD: runs a shell command inside the nested Hyprland. Its
+# config is Lua, so `hyprctl dispatch exec CMD` no longer parses.
+nested_exec() {
+    hyprctl dispatch "hl.dsp.exec_cmd([==[$1]==])" | grep -qx ok ||
+        { echo "nested_exec: hyprctl refused the command" >&2; return 1; }
+}
+
 # shot NAME [HEIGHT]: screenshot of the island area.
 shot() { grim -g "${LX:-0},0 ${LW:-600}x${2:-260}" "/tmp/ish-shots/$1.png"; }

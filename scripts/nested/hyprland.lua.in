@@ -1,0 +1,45 @@
+-- Minimal config for the nested development compositor (Hyprland's Lua
+-- config; 0.57 no longer reads hyprland.conf syntax).
+-- Generated into $XDG_RUNTIME_DIR/island-shell-nested by scripts/dev-nested.sh.
+
+local island = [==[@ISLAND_CMD@]==]
+local terminal = [==[@TERMINAL@]==]
+
+hl.monitor({ output = "", mode = "@SIZE@", position = "auto", scale = 1 })
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd(island)
+    hl.exec_cmd(terminal)
+end)
+
+hl.config({
+    general = {
+        gaps_in = 5,
+        gaps_out = 10,
+        border_size = 2,
+    },
+    decoration = {
+        rounding = 10,
+    },
+    misc = {
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+    },
+    input = {
+        kb_layout = "latam",
+    },
+})
+
+-- Blur behind the island when the theme asks for it.
+hl.layer_rule({
+    name = "island-blur",
+    match = { namespace = "island-shell" },
+    blur = true,
+    ignore_alpha = 0.01,
+})
+
+local mod = "SUPER"
+hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mod .. " + Q", hl.dsp.window.close())
+hl.bind(mod .. " + R", hl.dsp.exec_cmd([==[@ROOT@/scripts/nested/kill-island.sh; ]==] .. island))
+hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())

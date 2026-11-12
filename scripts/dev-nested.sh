@@ -26,7 +26,7 @@ cmake --build --preset dev
 terminal="$(command -v kitty || command -v alacritty || command -v foot || true)"
 runtime="${XDG_RUNTIME_DIR:-/tmp}/island-shell-nested"
 mkdir -p "$runtime"
-conf="$runtime/hyprland.conf"
+conf="$runtime/hyprland.lua"
 
 # Hyprland does not hand its whole environment to exec-once, so pass the
 # variables island-shell reads explicitly.
@@ -41,7 +41,7 @@ sed -e "s|@ISLAND_CMD@|$island_cmd|" \
     -e "s|@TERMINAL@|${terminal:-true}|" \
     -e "s|@SIZE@|$size|" \
     -e "s|@ROOT@|$root|" \
-    "$root/scripts/nested/hyprland.conf.in" >"$conf"
+    "$root/scripts/nested/hyprland.lua.in" >"$conf"
 
 echo "dev-nested: config $conf"
 exec dbus-run-session --config-file="$root/scripts/nested/session.conf" -- Hyprland --config "$conf"
