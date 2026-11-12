@@ -6,6 +6,14 @@ listed here.
 ## Unreleased
 
 ### Added
+- Network management in quick settings, in place of `nmtui` (the arrow on
+  the network tile, or `islandctl quick network`, D-Bus
+  `ShowQuickSettingsPage`): Ethernet devices with speed, address and an
+  up/down switch; the Wi-Fi radio, visible networks and hidden ones; VPN
+  profiles; an editor for any saved profile (name, autoconnect, Wi-Fi
+  password, IPv4/IPv6 method, address, gateway, DNS; connect, disconnect,
+  forget); the list of saved profiles and the computer name. `Network`
+  gains `devices`, `connections`, `hostname` and the calls behind them.
 - Media keys (`keybinds.media_*`, `islandctl media`) expand the island on
   the focused monitor with the player they acted on, for 4 s, and the
   matching button pulses. Not in fullscreen with `fullscreen = "hide"`.
@@ -151,6 +159,11 @@ listed here.
   played (1.7% → 0.3% CPU).
 
 ### Changed
+- `Network.setWatching` nests: each `setWatching(true)` needs its
+  `setWatching(false)`, so two views can watch at once.
+- The network tile's arrow shows on Ethernet-only machines too, and a click
+  on the tile there opens network management (there is no radio to
+  switch).
 - SIGTERM, SIGINT and SIGHUP quit through the event loop, so cleanup runs;
   the exit status is still 128 + signal.
 - D-Bus properties are read again when their service restarts or changes

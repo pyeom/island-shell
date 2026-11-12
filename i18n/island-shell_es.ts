@@ -294,9 +294,284 @@
 <context>
     <name>MediaPanel</name>
     <message>
-        <location filename="../activities/MediaPanel.qml" line="61"/>
+        <location filename="../activities/MediaPanel.qml" line="84"/>
         <source>Nothing playing</source>
         <translation>Nada en reproducción</translation>
+    </message>
+</context>
+<context>
+    <name>NetworkPanel</name>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="21"/>
+        <location filename="../activities/NetworkPanel.qml" line="463"/>
+        <source>Saved connections</source>
+        <translation>Conexiones guardadas</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="22"/>
+        <source>Hidden network</source>
+        <translation>Red oculta</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="23"/>
+        <source>Connection</source>
+        <translation>Conexión</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="24"/>
+        <source>Network</source>
+        <translation>Red</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="59"/>
+        <source>%1 Gb/s</source>
+        <translation>%1 Gb/s</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="59"/>
+        <source>%1 Mb/s</source>
+        <translation>%1 Mb/s</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="70"/>
+        <location filename="../activities/NetworkPanel.qml" line="431"/>
+        <location filename="../activities/NetworkPanel.qml" line="486"/>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="72"/>
+        <source>Connecting…</source>
+        <translation>Conectando…</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="73"/>
+        <source>Disconnecting…</source>
+        <translation>Desconectando…</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="74"/>
+        <source>Cable unplugged</source>
+        <translation>Cable desconectado</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="75"/>
+        <source>Not managed by NetworkManager</source>
+        <translation>No lo gestiona NetworkManager</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="76"/>
+        <source>Couldn&apos;t connect</source>
+        <translation>No se pudo conectar</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="77"/>
+        <location filename="../activities/NetworkPanel.qml" line="431"/>
+        <source>Disconnected</source>
+        <translation>Desconectado</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="88"/>
+        <location filename="../activities/NetworkPanel.qml" line="395"/>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="88"/>
+        <location filename="../activities/NetworkPanel.qml" line="361"/>
+        <source>Ethernet</source>
+        <translation>Ethernet</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="89"/>
+        <location filename="../activities/NetworkPanel.qml" line="422"/>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="89"/>
+        <source>Other</source>
+        <translation>Otra</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="449"/>
+        <source>No network devices</source>
+        <translation>No hay dispositivos de red</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="449"/>
+        <source>NetworkManager is not running</source>
+        <translation>NetworkManager no está en ejecución</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../activities/NetworkPanel.qml" line="465"/>
+        <source>%n profile(s)</source>
+        <translation>
+            <numerusform>%n perfil</numerusform>
+            <numerusform>%n perfiles</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="487"/>
+        <location filename="../activities/NetworkPanel.qml" line="590"/>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="497"/>
+        <source>No saved connections</source>
+        <translation>No hay conexiones guardadas</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="502"/>
+        <location filename="../activities/NetworkPanel.qml" line="510"/>
+        <source>Computer name</source>
+        <translation>Nombre del equipo</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="518"/>
+        <location filename="../activities/NetworkPanel.qml" line="830"/>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="542"/>
+        <source>Network name (SSID)</source>
+        <translation>Nombre de la red (SSID)</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="548"/>
+        <location filename="../activities/NetworkPanel.qml" line="697"/>
+        <source>Password</source>
+        <translation>Contraseña</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="549"/>
+        <source>Empty for an open network</source>
+        <translation>Vacía para una red abierta</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="558"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="563"/>
+        <location filename="../activities/NetworkPanel.qml" line="806"/>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="589"/>
+        <source>Automatic</source>
+        <translation>Automática</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="591"/>
+        <source>Off</source>
+        <translation>Desactivada</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="641"/>
+        <source>This connection no longer exists</source>
+        <translation>Esta conexión ya no existe</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="661"/>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="663"/>
+        <source>Speed</source>
+        <translation>Velocidad</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="666"/>
+        <location filename="../activities/NetworkPanel.qml" line="704"/>
+        <source>IPv4</source>
+        <translation>IPv4</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="667"/>
+        <location filename="../activities/NetworkPanel.qml" line="750"/>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="668"/>
+        <location filename="../activities/NetworkPanel.qml" line="734"/>
+        <location filename="../activities/NetworkPanel.qml" line="772"/>
+        <source>Gateway</source>
+        <translation>Puerta de enlace</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="669"/>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="670"/>
+        <source>MAC</source>
+        <translation>MAC</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="677"/>
+        <source>Name</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="685"/>
+        <source>Connect automatically</source>
+        <translation>Conectar automáticamente</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="698"/>
+        <source>Unchanged</source>
+        <translation>Sin cambios</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="726"/>
+        <location filename="../activities/NetworkPanel.qml" line="764"/>
+        <source>Address/prefix</source>
+        <translation>Dirección/prefijo</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="743"/>
+        <location filename="../activities/NetworkPanel.qml" line="781"/>
+        <source>DNS servers</source>
+        <translation>Servidores DNS</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="744"/>
+        <location filename="../activities/NetworkPanel.qml" line="782"/>
+        <source>From the network</source>
+        <translation>Los de la red</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="793"/>
+        <source>Saving address or DNS changes reconnects to apply them.</source>
+        <translation>Guardar cambios de dirección o DNS reconecta para aplicarlos.</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="806"/>
+        <source>Disconnect</source>
+        <translation>Desconectar</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="813"/>
+        <source>Forget it?</source>
+        <translation>¿Olvidarla?</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="813"/>
+        <source>Forget</source>
+        <translation>Olvidar</translation>
+    </message>
+    <message>
+        <location filename="../activities/NetworkPanel.qml" line="830"/>
+        <source>Saving…</source>
+        <translation>Guardando…</translation>
     </message>
 </context>
 <context>
@@ -387,74 +662,96 @@
     </message>
 </context>
 <context>
+    <name>QObject</name>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="690"/>
+        <source>%1 address must look like %2</source>
+        <translation>La dirección %1 debe tener la forma %2</translation>
+    </message>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="698"/>
+        <source>%1 gateway is not a valid address</source>
+        <translation>La puerta de enlace %1 no es una dirección válida</translation>
+    </message>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="711"/>
+        <source>%1 DNS server %2 is not a valid address</source>
+        <translation>El servidor DNS %1 %2 no es una dirección válida</translation>
+    </message>
+</context>
+<context>
     <name>QuickSettingsPanel</name>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="174"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="275"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="177"/>
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="174"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="177"/>
         <source>VPN</source>
         <translation>VPN</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="174"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="178"/>
         <source>Network</source>
         <translation>Red</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="175"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="194"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="178"/>
+        <source>Ethernet</source>
+        <translation>Ethernet</translation>
+    </message>
+    <message>
+        <location filename="../activities/QuickSettingsPanel.qml" line="179"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="201"/>
         <source>Unavailable</source>
         <translation>No disponible</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="176"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="195"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="208"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="217"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="225"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="180"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="202"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="215"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="224"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="232"/>
         <source>Off</source>
         <translation>Desactivado</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="178"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="182"/>
         <source>Disconnected</source>
         <translation>Desconectado</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="193"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="275"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="200"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="288"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="197"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="208"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="217"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="227"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="204"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="215"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="224"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="234"/>
         <source>On</source>
         <translation>Activado</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="207"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="214"/>
         <source>Night light</source>
         <translation>Luz nocturna</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="216"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="223"/>
         <source>Do not disturb</source>
         <translation>No molestar</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="224"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="231"/>
         <source>Live activities</source>
         <translation>Live activities</translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="226"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="233"/>
         <source>%n active</source>
         <translation>
             <numerusform>%n activa</numerusform>
@@ -462,12 +759,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="235"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="242"/>
         <source>Tray</source>
         <translation>Bandeja</translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="236"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
         <source>%n app(s)</source>
         <translation>
             <numerusform>%n app</numerusform>
@@ -475,38 +772,38 @@
         </translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="236"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
         <source>No apps</source>
         <translation>Sin apps</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="249"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="310"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="256"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="329"/>
         <source>Mute</source>
         <translation>Silencio</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="363"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="382"/>
         <source>Power saver</source>
         <translation>Ahorro de energía</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="364"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="383"/>
         <source>Performance</source>
         <translation>Rendimiento</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="365"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="384"/>
         <source>Balanced</source>
         <translation>Equilibrado</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="394"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="413"/>
         <source>Checking…</source>
         <translation>Buscando…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="395"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="414"/>
         <source>%n update(s)</source>
         <translation>
             <numerusform>%n actualización</numerusform>
@@ -514,17 +811,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="396"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="415"/>
         <source>Couldn&apos;t check</source>
         <translation>No se pudo revisar</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="397"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="416"/>
         <source>Up to date</source>
         <translation>Al día</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="398"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="417"/>
         <source>Check for updates</source>
         <translation>Buscar actualizaciones</translation>
     </message>
@@ -1896,19 +2193,47 @@
 <context>
     <name>WifiList</name>
     <message>
-        <location filename="../activities/WifiList.qml" line="18"/>
+        <location filename="../activities/WifiList.qml" line="22"/>
         <source>Looking for networks…</source>
         <translation>Buscando redes…</translation>
     </message>
     <message>
-        <location filename="../activities/WifiList.qml" line="18"/>
+        <location filename="../activities/WifiList.qml" line="22"/>
         <source>Wi-Fi is off</source>
         <translation>Wi-Fi apagado</translation>
     </message>
     <message>
-        <location filename="../activities/WifiList.qml" line="127"/>
+        <location filename="../activities/WifiList.qml" line="141"/>
         <source>Password for %1</source>
         <translation>Contraseña de %1</translation>
+    </message>
+    <message>
+        <location filename="../activities/WifiList.qml" line="169"/>
+        <source>Other network…</source>
+        <translation>Otra red…</translation>
+    </message>
+</context>
+<context>
+    <name>island::Network</name>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="727"/>
+        <source>The connection no longer exists</source>
+        <translation>La conexión ya no existe</translation>
+    </message>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="732"/>
+        <source>The name cannot be empty</source>
+        <translation>El nombre no puede estar vacío</translation>
+    </message>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="747"/>
+        <source>This network has no password</source>
+        <translation>Esta red no tiene contraseña</translation>
+    </message>
+    <message>
+        <location filename="../src/services/network/network.cpp" line="749"/>
+        <source>The password needs at least 8 characters</source>
+        <translation>La contraseña necesita al menos 8 caracteres</translation>
     </message>
 </context>
 </TS>

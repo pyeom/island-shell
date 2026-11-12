@@ -41,6 +41,7 @@ qt_add_qml_module(islandactivities
         WallpaperPicker.qml
         EventForm.qml
         WifiList.qml
+        NetworkPanel.qml
         BluetoothList.qml
         BatteryLow.qml
         BatteryText.qml

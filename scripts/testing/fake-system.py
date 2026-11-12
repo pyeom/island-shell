@@ -3,9 +3,12 @@
 Run on a private bus that island-shell uses as its *system* bus (see
 fake-system.sh). Objects, roughly as the real daemons expose them:
 
-  NetworkManager: one Wi-Fi device, 4 access points ("CasaWiFi" is saved
-    and active, "Cafe" is open, "Vecino" and "Oficina" are secured),
-    ActivateConnection / AddAndActivateConnection / Disconnect / RequestScan
+  NetworkManager: a Wi-Fi device with 4 access points ("CasaWiFi" is saved
+    and active, "Cafe" is open, "Vecino" and "Oficina" are secured), an
+    Ethernet device (eth0, plugged in, down) with a saved "Cable" profile, a
+    VPN profile, an external docker0 profile; Activate/Deactivate/
+    AddAndActivateConnection, Disconnect, RequestScan, profile GetSettings/
+    Update/Delete, SaveHostname
   BlueZ: adapter hci0 (powered), "WH-1000XM4" headphones (paired,
     connected, 10% battery); discovery adds a "Xbox Controller"
   UPower: laptop battery at 12% discharging, the headphones at 10% and a
@@ -60,6 +63,7 @@ class Obj(dbus.service.Object):
 O = dbus.ObjectPath
 NM = "org.freedesktop.NetworkManager"
 NMP = "/org/freedesktop/NetworkManager"
+NONE = O("/")
 
 aps = {}
 for i, (ssid, strength, secured) in enumerate(
@@ -69,8 +73,37 @@ for i, (ssid, strength, secured) in enumerate(
         "Flags": dbus.UInt32(1 if secured else 0), "WpaFlags": dbus.UInt32(0),
         "RsnFlags": dbus.UInt32(0x188 if secured else 0)}})
 
+
+def ip4(path, address, prefix, gateway, dns):
+    return Obj(path, {NM + ".IP4Config": {
+        "AddressData": dbus.Array([dbus.Dictionary({"address": address, "prefix": dbus.UInt32(prefix)},
+                                                   signature="sv")], signature="a{sv}"),
+        "Gateway": gateway,
+        "NameserverData": dbus.Array([dbus.Dictionary({"address": dns}, signature="sv")], signature="a{sv}")}})
+
+
+wifi_ip = ip4(f"{NMP}/IP4Config/1", "192.168.1.42", 24, "192.168.1.1", "192.168.1.1")
+eth_ip = ip4(f"{NMP}/IP4Config/2", "10.0.0.7", 8, "10.0.0.1", "1.1.1.1")
+
 active = Obj(f"{NMP}/ActiveConnection/1", {NM + ".Connection.Active": {
-    "Id": "CasaWiFi", "Type": "802-11-wireless", "Devices": dbus.Array([O(f"{NMP}/Devices/1")], signature="o")}})
+    "Id": "CasaWiFi", "Type": "802-11-wireless", "Connection": O(f"{NMP}/Settings/1"),
+    "Devices": dbus.Array([O(f"{NMP}/Devices/1")], signature="o")}})
+eth_active = Obj(f"{NMP}/ActiveConnection/2", {NM + ".Connection.Active": {
+    "Id": "Cable", "Type": "802-3-ethernet", "Connection": O(f"{NMP}/Settings/2"),
+    "Devices": dbus.Array([O(f"{NMP}/Devices/2")], signature="o")}})
+
+
+def active_list():
+    out = []
+    if wifi.props[NM + ".Device"]["State"] == 100:
+        out.append(O(active.path))
+    if eth.props[NM + ".Device"]["State"] == 100:
+        out.append(O(eth_active.path))
+    return dbus.Array(out, signature="o")
+
+
+def refresh_root(**changes):
+    root.update(NM, ActiveConnections=active_list(), **changes)
 
 
 class WifiDevice(Obj):
@@ -85,29 +118,95 @@ class WifiDevice(Obj):
     @dbus.service.method(NM + ".Device")
     def Disconnect(self):
         log("Disconnect")
-        self.update(NM + ".Device.Wireless", ActiveAccessPoint=O("/"))
-        root.update(NM, PrimaryConnection=O("/"), PrimaryConnectionType="", State=dbus.UInt32(20))
+        self.update(NM + ".Device.Wireless", ActiveAccessPoint=NONE)
+        self.update(NM + ".Device", State=dbus.UInt32(30), ActiveConnection=NONE, Ip4Config=NONE)
+        refresh_root(PrimaryConnection=NONE, PrimaryConnectionType="", State=dbus.UInt32(20))
 
 
-device = WifiDevice(f"{NMP}/Devices/1", {
-    NM + ".Device": {"DeviceType": dbus.UInt32(2), "Interface": "wlan0"},
+class EthDevice(Obj):
+    @dbus.service.method(NM + ".Device")
+    def Disconnect(self):
+        log("Disconnect eth0")
+        eth_down()
+
+
+wifi = device = WifiDevice(f"{NMP}/Devices/1", {
+    NM + ".Device": {"DeviceType": dbus.UInt32(2), "Interface": "wlan0", "State": dbus.UInt32(100),
+                     "ActiveConnection": O(active.path), "Ip4Config": O(wifi_ip.path), "Ip6Config": NONE,
+                     "HwAddress": "AA:BB:CC:00:00:01", "Managed": True},
     NM + ".Device.Wireless": {"ActiveAccessPoint": O(aps["CasaWiFi"].path)}})
+eth = EthDevice(f"{NMP}/Devices/2", {
+    NM + ".Device": {"DeviceType": dbus.UInt32(1), "Interface": "eth0", "State": dbus.UInt32(30),
+                     "ActiveConnection": NONE, "Ip4Config": NONE, "Ip6Config": NONE,
+                     "HwAddress": "AA:BB:CC:00:00:02", "Managed": True},
+    NM + ".Device.Wired": {"Speed": dbus.UInt32(1000), "Carrier": True}})
 
-saved = {}
+saved = {}  # id -> Connection
+settings_obj = None
+
+
+def ip_group():
+    return {"method": "auto", "address-data": dbus.Array([], signature="a{sv}"),
+            "dns": dbus.Array([], signature="u")}
 
 
 class Connection(Obj):
-    def __init__(self, path, ssid):
-        super().__init__(path, {})
-        self.ssid = ssid
+    def __init__(self, path, conn_id, kind, ssid=None, secured=False, flags=0):
+        super().__init__(path, {NM + ".Settings.Connection": {"Flags": dbus.UInt32(flags)}})
+        self.id = conn_id
+        self.settings = {"connection": {"id": conn_id, "type": kind, "uuid": f"uuid-{conn_id}"},
+                         "ipv4": ip_group(), "ipv6": ip_group()}
+        if ssid:
+            self.settings["802-11-wireless"] = {"ssid": dbus.ByteArray(ssid.encode())}
+            if secured:
+                self.settings["802-11-wireless-security"] = {"key-mgmt": "wpa-psk"}
+        if kind == "802-3-ethernet":
+            self.settings["ipv4"]["dns"] = dbus.Array([dbus.UInt32(0x08080808)], signature="u")
 
     @dbus.service.method(NM + ".Settings.Connection", out_signature="a{sa{sv}}")
     def GetSettings(self):
-        return {"connection": {"id": self.ssid, "type": "802-11-wireless"},
-                "802-11-wireless": {"ssid": dbus.ByteArray(self.ssid.encode())}}
+        return dbus.Dictionary({k: dbus.Dictionary(v, signature="sv") for k, v in self.settings.items()},
+                               signature="sa{sv}")
+
+    @dbus.service.method(NM + ".Settings.Connection", in_signature="a{sa{sv}}")
+    def Update(self, settings):
+        ip = settings.get("ipv4", {})
+        addr = [f"{a['address']}/{int(a['prefix'])}" for a in ip.get("address-data", [])]
+        psk = settings.get("802-11-wireless-security", {}).get("psk", "")
+        log("Update", self.id, "->", settings["connection"]["id"],
+            "autoconnect=" + str(bool(settings["connection"].get("autoconnect", True))),
+            "ipv4=" + str(ip.get("method")), "addr=" + ",".join(addr),
+            "gw=" + str(ip.get("gateway", "")), "dns=" + ",".join(str(d) for d in ip.get("dns-data", [])),
+            "legacy=" + str("addresses" in ip or "dns" in ip),
+            "ipv6=" + str(settings.get("ipv6", {}).get("method")),
+            "psk=" + ("set" if psk else "none"))
+        self.settings = {k: dict(v) for k, v in settings.items()}
+        self.id = str(settings["connection"]["id"])
+        self.Updated()
+
+    @dbus.service.method(NM + ".Settings.Connection")
+    def Delete(self):
+        log("Delete", self.id)
+        key = next(k for k, c in saved.items() if c is self)
+        del saved[key]
+        settings_obj.ConnectionRemoved(O(self.path))
+        self.remove_from_connection()
+
+    @dbus.service.signal(NM + ".Settings.Connection")
+    def Updated(self):
+        pass
 
 
-saved["CasaWiFi"] = Connection(f"{NMP}/Settings/1", "CasaWiFi")
+def add_saved(conn_id, kind, **kw):
+    saved[conn_id] = Connection(f"{NMP}/Settings/{len(saved) + 1 + len(removed)}", conn_id, kind, **kw)
+    return saved[conn_id]
+
+
+removed = []
+add_saved("CasaWiFi", "802-11-wireless", ssid="CasaWiFi", secured=True)
+add_saved("Cable", "802-3-ethernet")
+add_saved("docker0", "bridge", flags=0x8)  # external: the shell hides it
+add_saved("Oficina VPN", "vpn")
 
 
 class Settings(Obj):
@@ -115,34 +214,78 @@ class Settings(Obj):
     def ListConnections(self):
         return dbus.Array([O(c.path) for c in saved.values()], signature="o")
 
+    @dbus.service.method(NM + ".Settings", in_signature="s")
+    def SaveHostname(self, name):
+        log("SaveHostname", name)
+        self.update(NM + ".Settings", Hostname=name)
 
-Settings(f"{NMP}/Settings", {})
+    @dbus.service.signal(NM + ".Settings", signature="o")
+    def ConnectionRemoved(self, path):
+        pass
+
+
+settings_obj = Settings(f"{NMP}/Settings", {NM + ".Settings": {"Hostname": "fakehost"}})
+
+
+def ssid_of(conn):
+    return bytes(conn.settings.get("802-11-wireless", {}).get("ssid", b"")).decode()
 
 
 def activate(ssid):
-    active.update(NM + ".Connection.Active", Id=ssid)
-    device.update(NM + ".Device.Wireless", ActiveAccessPoint=O(aps[ssid].path))
-    root.update(NM, PrimaryConnection=O(active.path), PrimaryConnectionType="802-11-wireless",
-                State=dbus.UInt32(70))
+    conn = next(c for c in saved.values() if ssid_of(c) == ssid)
+    active.update(NM + ".Connection.Active", Id=conn.id, Connection=O(conn.path))
+    wifi.update(NM + ".Device.Wireless", ActiveAccessPoint=O(aps[ssid].path))
+    wifi.update(NM + ".Device", State=dbus.UInt32(100), ActiveConnection=O(active.path),
+                Ip4Config=O(wifi_ip.path))
+    refresh_root(PrimaryConnection=O(active.path), PrimaryConnectionType="802-11-wireless",
+                 State=dbus.UInt32(70))
+
+
+def eth_up():
+    eth.update(NM + ".Device", State=dbus.UInt32(100), ActiveConnection=O(eth_active.path),
+               Ip4Config=O(eth_ip.path))
+    refresh_root(PrimaryConnection=O(eth_active.path), PrimaryConnectionType="802-3-ethernet",
+                 State=dbus.UInt32(70))
+
+
+def eth_down():
+    eth.update(NM + ".Device", State=dbus.UInt32(30), ActiveConnection=NONE, Ip4Config=NONE)
+    refresh_root(PrimaryConnection=NONE, PrimaryConnectionType="", State=dbus.UInt32(20))
 
 
 class Root(Obj):
     @dbus.service.method(NM, in_signature="ooo", out_signature="o")
     def ActivateConnection(self, connection, dev, specific):
-        ssid = next(s for s, c in saved.items() if c.path == connection)
-        log("ActivateConnection", ssid)
-        activate(ssid)
+        cable = saved.get("Cable")
+        if connection == "/" or (cable and connection == cable.path):
+            log("ActivateConnection", "Cable" if connection != "/" else "auto", dev)
+            eth_up()
+            return O(eth_active.path)
+        conn = next(c for c in saved.values() if c.path == connection)
+        log("ActivateConnection", conn.id)
+        if ssid_of(conn):
+            activate(ssid_of(conn))
         return O(active.path)
+
+    @dbus.service.method(NM, in_signature="o")
+    def DeactivateConnection(self, path):
+        log("DeactivateConnection", path)
+        if path == eth_active.path:
+            eth_down()
 
     @dbus.service.method(NM, in_signature="a{sa{sv}}oo", out_signature="oo")
     def AddAndActivateConnection(self, settings, dev, ap):
         ssid = bytes(settings["802-11-wireless"]["ssid"]).decode()
         psk = settings.get("802-11-wireless-security", {}).get("psk", "")
-        log("AddAndActivateConnection", ssid, "psk=" + ("set" if psk else "none"))
+        hidden = bool(settings["802-11-wireless"].get("hidden", False))
+        log("AddAndActivateConnection", ssid, "psk=" + ("set" if psk else "none"), "hidden=" + str(hidden))
+        if hidden:
+            add_saved(ssid, "802-11-wireless", ssid=ssid, secured=bool(psk))
+            return O(saved[ssid].path), O(active.path)
         if ssid != "Cafe" and psk != "secreto":
             raise dbus.DBusException("Secrets were required, but not provided",
                                      name="org.freedesktop.NetworkManager.AgentManager.NoSecrets")
-        saved[ssid] = Connection(f"{NMP}/Settings/{len(saved) + 1}", ssid)
+        add_saved(ssid, "802-11-wireless", ssid=ssid, secured=bool(psk))
         activate(ssid)
         return O(saved[ssid].path), O(active.path)
 
@@ -150,7 +293,8 @@ class Root(Obj):
 root = Root(NMP, {NM: {
     "WirelessEnabled": True, "WirelessHardwareEnabled": True, "State": dbus.UInt32(70),
     "PrimaryConnection": O(active.path), "PrimaryConnectionType": "802-11-wireless",
-    "AllDevices": dbus.Array([O(device.path)], signature="o")}})
+    "ActiveConnections": dbus.Array([O(active.path)], signature="o"),
+    "AllDevices": dbus.Array([O(wifi.path), O(eth.path)], signature="o")}})
 
 # ---- BlueZ -----------------------------------------------------------------
 

@@ -35,7 +35,8 @@ commands:
   expand [activity]       expand the island (what a click opens if omitted)
   collapse                collapse the island
   power                   open the power menu
-  quick                   open quick settings
+  quick [network|bluetooth]
+                          open quick settings (on a page)
   tray                    open the system tray
   settings [calendar]     open the settings window (on a page)
   screenshot MODE         region | window | output | active
@@ -239,7 +240,7 @@ int main(int argc, char* argv[]) {
     if (cmd == u"power")
         return check(shell.ShowPower());
     if (cmd == u"quick")
-        return check(shell.ShowQuickSettings());
+        return check(args.isEmpty() ? shell.ShowQuickSettings() : shell.ShowQuickSettingsPage(args.value(0)));
     if (cmd == u"tray")
         return check(shell.ShowTray());
     if (cmd == u"settings")

@@ -87,6 +87,14 @@ void ShellControl::ShowQuickSettings() {
     emit quickSettingsRequested();
 }
 
+void ShellControl::ShowQuickSettingsPage(const QString& page) {
+    if (page == u"network" || page == u"bluetooth")
+        emit quickSettingsPageRequested(page);
+    else if (calledFromDBus())
+        sendErrorReply(QStringLiteral("org.islandshell.Error.InvalidArgs"),
+                       QStringLiteral("page must be network or bluetooth"));
+}
+
 void ShellControl::ShowTray() {
     emit trayRequested();
 }

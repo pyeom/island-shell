@@ -135,7 +135,7 @@ Activity {
 | `Timers` | `timers` (`id`, `label`, `duration`, `endsAt`, `done`), `start(seconds, label)`, `extend(id, seconds)`, `remove(id)`, `sounds`, `playSound(path, volume)`, `finished(id, label)` signal. |
 | `Power` | `run("shutdown" \| "reboot" \| "suspend" \| "logout" \| "lock")`. |
 | `Icons` | `Icons.source(nameOrPath, fallback)` → an `Image` source from the icon theme. |
-| `Network` | `connected`, `primaryType`, `ssid`, `strength`, `iconName`, `wifiEnabled`, `setWifiEnabled(b)`. |
+| `Network` | `connected`, `primaryType`, `connectionName`, `ssid`, `strength`, `iconName`, `hostname`, `wifiEnabled`, `setWifiEnabled(b)`. While `setWatching(true)` (nested; pair each with `false`): `networks` (Wi-Fi), `devices` (Ethernet and Wi-Fi: `state`, `connection`, `speed`, `ip4`, `ip6`, `gateway`, `dns`, `hwAddress`), `connections` (saved profiles). `connectTo(ssid, password)`, `connectHidden(ssid, password)`, `forgetWifi(ssid)`, `disconnectWifi()`, `scan()`, `activate(profile, device)`, `deactivate(activePath)`, `connectDevice(path)`, `disconnectDevice(path)`, `forget(profile)`, `connectionSettings(profile)`, `saveConnection(profile, fields)` → `saveFinished(ok, error)`, `setHostname(name)`; `lastError`. |
 | `Bluetooth` | `available`, `powered`, `connectedDevices`, `setPowered(b)`. |
 | `PowerProfiles` | `active`, `profiles`, `setActive(name)`. |
 | `Updates` | Pending pacman/AUR updates: `available`, `manager`, `count`, `aurCount`, `packages`, `checking`, `checked`, `failed`, `check()`, `upgrade()` (in the terminal). |
@@ -151,7 +151,8 @@ islandctl expand [activity]   expand (the current activity if omitted)
 islandctl collapse
 islandctl launcher toggle
 islandctl power
-islandctl quick               quick settings (also: right click on the island)
+islandctl quick [network|bluetooth]
+                              quick settings, optionally on a page (also: right click on the island)
 islandctl settings [calendar] the settings window, optionally on a page
 islandctl activities          list names
 islandctl reload              reload config, theme and activities

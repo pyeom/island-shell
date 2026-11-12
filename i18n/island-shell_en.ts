@@ -13,9 +13,20 @@
     </message>
 </context>
 <context>
+    <name>NetworkPanel</name>
+    <message numerus="yes">
+        <location filename="../activities/NetworkPanel.qml" line="465"/>
+        <source>%n profile(s)</source>
+        <translation>
+            <numerusform>%n profile</numerusform>
+            <numerusform>%n profiles</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>QuickSettingsPanel</name>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="226"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="233"/>
         <source>%n active</source>
         <translation>
             <numerusform>%n active</numerusform>
@@ -23,7 +34,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="236"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
         <source>%n app(s)</source>
         <translation>
             <numerusform>%n app</numerusform>
@@ -31,7 +42,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="395"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="414"/>
         <source>%n update(s)</source>
         <translation>
             <numerusform>%n update</numerusform>

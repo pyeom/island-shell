@@ -47,7 +47,7 @@ volume OSD with one native C++/Qt process. Everything is configured in one
 | **Notifications** | A full notification server with actions, inline reply, do-not-disturb, per-app rules and a history grouped by app. |
 | **Launcher** | Apps, open windows, a calculator, shell commands, web search, emoji, timers and new calendar events from one search field. |
 | **Timers** | Type `15 min` in the launcher. The pill counts down and rings with the sound you pick. |
-| **Quick settings** | Wi-Fi, Bluetooth, night light, do-not-disturb, live activities on or off, volume per device and per app, microphone, brightness, power profile and pending updates. |
+| **Quick settings** | Network management (Ethernet, Wi-Fi, VPN, saved profiles with IP and DNS), Bluetooth, night light, do-not-disturb, live activities on or off, volume per device and per app, microphone, brightness, power profile and pending updates. |
 | **System tray** | Status icons of Discord, Steam, nm-applet and other apps, with their menus inside the island. |
 | **Power modes** | Power saver and performance turn off Hyprland's animations, blur and shadows and the island's animations, and put them back afterwards. |
 | **Updates** | Counts pending updates from the repos and the AUR with paru, yay or pacman, and upgrades in your terminal with one click. |
@@ -144,9 +144,19 @@ updates.
 
 <img src="docs/images/wifi-bluetooth.png" width="640" alt="Wi-Fi network list and Bluetooth device list">
 
-The arrows on the Wi-Fi and Bluetooth tiles list networks and devices to
-connect to. Secured networks ask for the password. Bluetooth devices that
-need a PIN are not supported yet.
+The arrow on the network tile opens network management, in place of
+`nmtui` (also `islandctl quick network`): Ethernet devices with their
+speed and address and a switch to bring them up or down, the Wi-Fi radio
+and the visible networks (secured ones ask for the password; "Other
+network…" joins a hidden one), and VPN profiles. Any saved profile opens
+an editor: name, connect automatically, Wi-Fi password, IPv4 and IPv6
+(automatic, manual address/prefix and gateway, or off), DNS servers, plus
+connect, disconnect and forget. "Saved connections" lists every profile
+and sets the computer name. Profiles NetworkManager only mirrors (docker
+bridges, tailscale) are left out.
+
+The arrow on the Bluetooth tile lists devices to connect to. Bluetooth
+devices that need a PIN are not supported yet.
 
 Battery levels come from UPower. A laptop battery shows next to the clock,
 and any battery, including headphones and controllers, raises an alert

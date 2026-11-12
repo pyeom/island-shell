@@ -100,8 +100,11 @@ Item {
         }
     }
 
-    // Which device list is open: "", "sinks" or "sources".
+    // Which detail view is open: "", "network", "bluetooth", "sinks" or
+    // "sources".
     property string devicePicker: ""
+    // The open network view, for the header's title and back button.
+    property NetworkPanel networkView: null
 
     component SliderRow: Row {
         id: sliderRow
@@ -171,18 +174,22 @@ Item {
             Tile {
                 readonly property bool wifi: Network.hasWifi && Network.primaryType !== "ethernet"
                 icon: Network.iconName
-                title: wifi ? qsTr("Wi-Fi") : Network.primaryType === "vpn" ? qsTr("VPN") : qsTr("Network")
+                title: wifi ? qsTr("Wi-Fi") : Network.primaryType === "vpn" ? qsTr("VPN")
+                     : Network.primaryType === "ethernet" ? qsTr("Ethernet") : qsTr("Network")
                 subtitle: !Network.available ? qsTr("Unavailable")
                         : wifi && !Network.wifiEnabled ? qsTr("Off")
                         : Network.connected ? (Network.ssid || Network.connectionName)
                         : qsTr("Disconnected")
                 on: Network.connected
                 available: Network.available
-                hasDetail: Network.hasWifi
-                onDetailClicked: panel.devicePicker = "wifi"
+                hasDetail: true
+                onDetailClicked: panel.devicePicker = "network"
+                // Without Wi-Fi there is no radio to switch: open the details.
                 onClicked: {
                     if (Network.hasWifi)
                         Network.setWifiEnabled(!Network.wifiEnabled)
+                    else
+                        panel.devicePicker = "network"
                 }
             }
 
@@ -258,9 +265,9 @@ Item {
             }
         }
 
-        // Wi-Fi / Bluetooth detail views.
+        // Network / Bluetooth detail views.
         Row {
-            visible: panel.devicePicker === "wifi" || panel.devicePicker === "bluetooth"
+            visible: panel.devicePicker === "network" || panel.devicePicker === "bluetooth"
             width: column.width
             spacing: 10
             IconButton {
@@ -268,21 +275,33 @@ Item {
                 height: 28
                 icon: "go-previous-symbolic"
                 iconSize: 12
-                onClicked: panel.devicePicker = ""
+                onClicked: {
+                    if (!(panel.networkView && panel.networkView.back()))
+                        panel.devicePicker = ""
+                }
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: panel.devicePicker === "wifi" ? qsTr("Wi-Fi") : qsTr("Bluetooth")
+                width: parent.width - 38
+                elide: Text.ElideRight
+                text: panel.devicePicker === "network" ? (panel.networkView?.title ?? "")
+                                                       : qsTr("Bluetooth")
                 color: Theme.foreground
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
             }
         }
         Loader {
+            id: networkPanel
             width: column.width
-            active: panel.devicePicker === "wifi"
+            active: panel.devicePicker === "network"
             visible: active
-            sourceComponent: WifiList {}
+            sourceComponent: NetworkPanel {
+                id: networkView
+                maxHeight: Math.max(260, Config.surfaceHeight - Config.topMargin - 160)
+                Component.onCompleted: panel.networkView = networkView
+                Component.onDestruction: panel.networkView = null
+            }
         }
         Loader {
             width: column.width

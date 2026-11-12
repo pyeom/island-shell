@@ -21,11 +21,30 @@ class TestFakeHardware : public QObject {
     Bluetooth* bluetooth = nullptr;
     Batteries* batteries = nullptr;
 
-    QString fakeLog() { return QString::fromUtf8(fake.readAllStandardOutput()); }
+    QString logText;
+    // Everything the fake printed so far.
+    QString fakeLog() {
+        logText += QString::fromUtf8(fake.readAllStandardOutput());
+        return logText;
+    }
 
     QVariantMap networkNamed(const QString& ssid) {
         for (const auto& v : network->networks())
             if (v.toMap().value(QStringLiteral("ssid")) == ssid)
+                return v.toMap();
+        return {};
+    }
+
+    QVariantMap profileNamed(const QString& id) {
+        for (const auto& v : network->connections())
+            if (v.toMap().value(QStringLiteral("id")) == id)
+                return v.toMap();
+        return {};
+    }
+
+    QVariantMap netDevice(const QString& iface) {
+        for (const auto& v : network->devices())
+            if (v.toMap().value(QStringLiteral("interface")) == iface)
                 return v.toMap();
         return {};
     }
@@ -91,7 +110,7 @@ private slots:
     void connectOpenNetwork() {
         network->connectTo(QStringLiteral("Cafe"));
         QTRY_COMPARE_WITH_TIMEOUT(network->ssid(), QStringLiteral("Cafe"), 3000);
-        QVERIFY(fakeLog().contains(u"AddAndActivateConnection Cafe psk=none"));
+        QVERIFY(fakeLog().contains(u"AddAndActivateConnection Cafe psk=none hidden=False"));
     }
 
     void wrongPasswordIsReported() {
@@ -117,6 +136,103 @@ private slots:
     void disconnect() {
         network->disconnectWifi();
         QTRY_VERIFY_WITH_TIMEOUT(!network->connected(), 3000);
+    }
+
+    void devicesAndProfiles() {
+        QTRY_COMPARE_WITH_TIMEOUT(network->devices().size(), 2, 3000);
+        // Ethernet first.
+        const auto eth = network->devices().first().toMap();
+        QCOMPARE(eth.value(QStringLiteral("interface")).toString(), QStringLiteral("eth0"));
+        QCOMPARE(eth.value(QStringLiteral("type")).toString(), QStringLiteral("ethernet"));
+        QCOMPARE(eth.value(QStringLiteral("state")).toString(), QStringLiteral("disconnected"));
+        QCOMPARE(eth.value(QStringLiteral("speed")).toInt(), 1000);
+        QCOMPARE(netDevice(QStringLiteral("wlan0")).value(QStringLiteral("type")).toString(), QStringLiteral("wifi"));
+
+        QTRY_VERIFY_WITH_TIMEOUT(!profileNamed(QStringLiteral("Cable")).isEmpty(), 3000);
+        QCOMPARE(profileNamed(QStringLiteral("Cable")).value(QStringLiteral("type")).toString(), QStringLiteral("ethernet"));
+        QCOMPARE(profileNamed(QStringLiteral("Oficina VPN")).value(QStringLiteral("type")).toString(), QStringLiteral("vpn"));
+        QVERIFY(!profileNamed(QStringLiteral("CasaWiFi")).isEmpty());
+        QVERIFY(profileNamed(QStringLiteral("docker0")).isEmpty()); // external
+    }
+
+    void connectEthernet() {
+        network->connectDevice(netDevice(QStringLiteral("eth0")).value(QStringLiteral("path")).toString());
+        QTRY_COMPARE_WITH_TIMEOUT(netDevice(QStringLiteral("eth0")).value(QStringLiteral("state")).toString(),
+                                  QStringLiteral("connected"), 3000);
+        const auto eth = netDevice(QStringLiteral("eth0"));
+        QCOMPARE(eth.value(QStringLiteral("connection")).toString(), QStringLiteral("Cable"));
+        QCOMPARE(eth.value(QStringLiteral("ip4")).toString(), QStringLiteral("10.0.0.7/8"));
+        QCOMPARE(eth.value(QStringLiteral("gateway")).toString(), QStringLiteral("10.0.0.1"));
+        QCOMPARE(eth.value(QStringLiteral("dns")).toString(), QStringLiteral("1.1.1.1"));
+        QCOMPARE(network->primaryType(), QStringLiteral("ethernet"));
+        QTRY_VERIFY_WITH_TIMEOUT(profileNamed(QStringLiteral("Cable")).value(QStringLiteral("active")).toBool(), 3000);
+        QVERIFY(fakeLog().contains(u"ActivateConnection auto /org/freedesktop/NetworkManager/Devices/2"));
+    }
+
+    void editProfile() {
+        const auto path = profileNamed(QStringLiteral("Cable")).value(QStringLiteral("path")).toString();
+        auto fields = network->connectionSettings(path);
+        QCOMPARE(fields.value(QStringLiteral("ipv4Method")).toString(), QStringLiteral("auto"));
+        QCOMPARE(fields.value(QStringLiteral("ipv4Dns")).toString(), QStringLiteral("8.8.8.8")); // legacy "dns"
+        QVERIFY(fields.value(QStringLiteral("autoconnect")).toBool());
+
+        fields[QStringLiteral("ipv4Method")] = QStringLiteral("manual");
+        fields[QStringLiteral("ipv4Address")] = QStringLiteral("nope");
+        QVERIFY(!network->saveConnection(path, fields).isEmpty());
+
+        QSignalSpy saved(network, &Network::saveFinished);
+        fields[QStringLiteral("id")] = QStringLiteral("Cable casa");
+        fields[QStringLiteral("autoconnect")] = false;
+        fields[QStringLiteral("ipv4Address")] = QStringLiteral("10.0.0.50/8");
+        fields[QStringLiteral("ipv4Gateway")] = QStringLiteral("10.0.0.1");
+        fields[QStringLiteral("ipv4Dns")] = QStringLiteral("9.9.9.9, 1.1.1.1");
+        QCOMPARE(network->saveConnection(path, fields), QString());
+        QTRY_COMPARE_WITH_TIMEOUT(saved.size(), 1, 3000);
+        QVERIFY(saved.first().at(0).toBool());
+        QVERIFY(fakeLog().contains(u"Update Cable -> Cable casa autoconnect=False ipv4=manual addr=10.0.0.50/8 "
+                                   u"gw=10.0.0.1 dns=9.9.9.9,1.1.1.1 legacy=False ipv6=auto psk=none"));
+
+        const auto back = network->connectionSettings(path);
+        QCOMPARE(back.value(QStringLiteral("id")).toString(), QStringLiteral("Cable casa"));
+        QCOMPARE(back.value(QStringLiteral("ipv4Method")).toString(), QStringLiteral("manual"));
+        QCOMPARE(back.value(QStringLiteral("ipv4Address")).toString(), QStringLiteral("10.0.0.50/8"));
+        QCOMPARE(back.value(QStringLiteral("ipv4Dns")).toString(), QStringLiteral("9.9.9.9, 1.1.1.1"));
+        QVERIFY(!back.value(QStringLiteral("autoconnect")).toBool());
+        QTRY_VERIFY_WITH_TIMEOUT(!profileNamed(QStringLiteral("Cable casa")).isEmpty(), 3000);
+    }
+
+    void changeWifiPassword() {
+        const auto path = profileNamed(QStringLiteral("CasaWiFi")).value(QStringLiteral("path")).toString();
+        auto fields = network->connectionSettings(path);
+        QVERIFY(fields.value(QStringLiteral("secured")).toBool());
+        fields[QStringLiteral("password")] = QStringLiteral("short");
+        QVERIFY(!network->saveConnection(path, fields).isEmpty());
+        fields[QStringLiteral("password")] = QStringLiteral("una-clave-larga");
+        QCOMPARE(network->saveConnection(path, fields), QString());
+        QTRY_VERIFY_WITH_TIMEOUT(fakeLog().contains(u"Update CasaWiFi -> CasaWiFi") , 3000);
+    }
+
+    void deactivateEthernet() {
+        network->deactivate(netDevice(QStringLiteral("eth0")).value(QStringLiteral("activePath")).toString());
+        QTRY_COMPARE_WITH_TIMEOUT(netDevice(QStringLiteral("eth0")).value(QStringLiteral("state")).toString(),
+                                  QStringLiteral("disconnected"), 3000);
+    }
+
+    void forgetProfile() {
+        network->forget(profileNamed(QStringLiteral("Oficina VPN")).value(QStringLiteral("path")).toString());
+        QTRY_VERIFY_WITH_TIMEOUT(profileNamed(QStringLiteral("Oficina VPN")).isEmpty(), 3000);
+        QVERIFY(fakeLog().contains(u"Delete Oficina VPN"));
+    }
+
+    void hiddenNetwork() {
+        network->connectHidden(QStringLiteral("Escondida"), QStringLiteral("secreto123"));
+        QTRY_VERIFY_WITH_TIMEOUT(fakeLog().contains(u"AddAndActivateConnection Escondida psk=set hidden=True"), 3000);
+    }
+
+    void hostname() {
+        QTRY_COMPARE_WITH_TIMEOUT(network->hostname(), QStringLiteral("fakehost"), 3000);
+        network->setHostname(QStringLiteral(" portatil "));
+        QTRY_COMPARE_WITH_TIMEOUT(network->hostname(), QStringLiteral("portatil"), 3000);
     }
 
     void bluetoothDevices() {

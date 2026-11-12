@@ -9,6 +9,10 @@ Column {
 
     property string askingFor: ""
 
+    // The gear of a saved network, and the "Other network…" row.
+    signal editRequested(string ssid)
+    signal hiddenRequested()
+
     spacing: 2
     Component.onCompleted: Network.setWatching(true)
     Component.onDestruction: Network.setWatching(false)
@@ -32,7 +36,7 @@ Column {
     }
 
     Repeater {
-        model: Network.networks.slice(0, 8)
+        model: Network.networks.slice(0, 12)
         delegate: Column {
             id: entry
             required property var modelData
@@ -68,8 +72,9 @@ Column {
                 }
                 Row {
                     id: marks
+                    z: 1 // the gear over the row's MouseArea
                     anchors.right: parent.right
-                    anchors.rightMargin: 10
+                    anchors.rightMargin: entry.modelData.known ? 5 : 10
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 6
                     IconImage {
@@ -81,6 +86,15 @@ Column {
                         visible: entry.modelData.active
                         source: Icons.source("object-select-symbolic")
                         size: 14
+                    }
+                    IconButton {
+                        visible: entry.modelData.known
+                        width: 24
+                        height: 24
+                        icon: "configure-symbolic"
+                        iconSize: 12
+                        color: hovered ? Qt.rgba(1, 1, 1, 0.16) : "transparent"
+                        onClicked: root.editRequested(entry.modelData.ssid)
                     }
                 }
                 MouseArea {
@@ -130,6 +144,38 @@ Column {
                     }
                 }
             }
+        }
+    }
+
+    // Networks that do not broadcast their name.
+    Rectangle {
+        visible: Network.wifiEnabled
+        width: root.width
+        height: 34
+        radius: 10
+        color: otherArea.containsMouse ? Qt.rgba(1, 1, 1, 0.1) : "transparent"
+        IconImage {
+            id: otherIcon
+            anchors.left: parent.left
+            anchors.leftMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+            source: Icons.source("list-add-symbolic")
+            size: 14
+        }
+        Text {
+            anchors.left: otherIcon.right
+            anchors.leftMargin: 12
+            anchors.verticalCenter: parent.verticalCenter
+            text: qsTr("Other network…")
+            color: Theme.secondaryForeground
+            font.pixelSize: 12
+        }
+        MouseArea {
+            id: otherArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.hiddenRequested()
         }
     }
 }

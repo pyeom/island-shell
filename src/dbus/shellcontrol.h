@@ -53,6 +53,7 @@ public slots:
     void SetDnd(bool enabled);
     void ShowPower();
     void ShowQuickSettings();
+    void ShowQuickSettingsPage(const QString& page);
     void ShowTray();
     void Screenshot(const QString& mode);
     void Wallpaper(const QString& action);
@@ -68,6 +69,8 @@ signals:
     void collapseRequested();
     void powerRequested();
     void quickSettingsRequested();
+    // Opens quick settings on "network" or "bluetooth".
+    void quickSettingsPageRequested(const QString& page);
     void trayRequested();
     void wallpaperPickRequested();
     void settingsRequested();
