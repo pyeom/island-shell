@@ -227,6 +227,17 @@ Item {
             }
 
             Tile {
+                icon: "input-gaming-symbolic"
+                fallbackIcon: "applications-games-symbolic"
+                title: qsTr("Game mode")
+                subtitle: !GameMode.active ? qsTr("Off")
+                        : GameMode.automatic ? GameMode.games.join(", ")
+                        : qsTr("On")
+                on: GameMode.active
+                onClicked: GameMode.toggle()
+            }
+
+            Tile {
                 icon: "folder-download-symbolic"
                 title: qsTr("Live activities")
                 subtitle: !Config.liveEnabled ? qsTr("Off")

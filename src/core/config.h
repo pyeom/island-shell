@@ -40,7 +40,7 @@ class Config : public QObject {
     Q_PROPERTY(int surfaceHeight READ surfaceHeight NOTIFY changed)
 
     // "full" | "reduced" | "off"
-    // [animations] mode, unless a power mode overrides it.
+    // [animations] mode, unless game mode or a power mode overrides it.
     Q_PROPERTY(QString animations READ animations NOTIFY animationsChanged)
     Q_PROPERTY(QString clockFormat READ clockFormat NOTIFY changed)
     Q_PROPERTY(int powerHoldMs READ powerHoldMs NOTIFY changed)
@@ -75,6 +75,8 @@ public:
     // "full", "reduced" or "off" while a power mode wants it; empty: the
     // configured mode.
     void setAnimationsOverride(const QString& mode);
+    // Game mode turns the island's animations off, over any power mode.
+    void setGameMode(bool on);
     QString clockFormat() const { return QString::fromStdString(m_data.clock.format); }
     int powerHoldMs() const { return m_data.power.holdMs; }
     QString fullscreen() const { return QString::fromStdString(m_data.island.fullscreen); }
@@ -102,6 +104,7 @@ private:
     FileWatch m_watch;
     ConfigData m_data;
     QString m_animationsOverride;
+    bool m_gameMode = false;
     QStringList m_errors;
     int m_revision = 0;
 };

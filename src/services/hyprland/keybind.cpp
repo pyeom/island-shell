@@ -230,6 +230,7 @@ std::span<const KeyAction> keyActions() {
         KeyAction{"screenshot_window", "screenshot window"},
         KeyAction{"screenshot_output", "screenshot output"},
         KeyAction{"dnd", "dnd toggle"},
+        KeyAction{"game_mode", "gamemode toggle"},
         KeyAction{"notifications_clear", "notifications clear"},
         KeyAction{"reload", "reload"},
         KeyAction{"media_play_pause", "media play-pause", {.locked = true}},

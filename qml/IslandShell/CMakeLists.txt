@@ -65,6 +65,8 @@ qt_add_qml_module(islandshell
         ${src}/services/hyprland/hyprland.h ${src}/services/hyprland/hyprland.cpp
         ${src}/services/hyprland/hyprlandipc.h ${src}/services/hyprland/hyprlandipc.cpp
         ${src}/services/hyprland/keybinds.h ${src}/services/hyprland/keybinds.cpp
+        ${src}/services/hyprland/hyproptions.h ${src}/services/hyprland/hyproptions.cpp
+        ${src}/services/gamemode/gamemode.h ${src}/services/gamemode/gamemode.cpp
         ${src}/services/notifications/notifications.h ${src}/services/notifications/notifications.cpp
         ${src}/services/audio/audio.h ${src}/services/audio/audio.cpp
         ${src}/services/mpris/mpris.h ${src}/services/mpris/mpris.cpp
@@ -81,6 +83,7 @@ qt_add_qml_module(islandshell
         ${src}/services/powerprofiles/powermodes.h ${src}/services/powerprofiles/powermodes.cpp
         ${src}/services/privacy/privacy.h ${src}/services/privacy/privacy.cpp
         ${src}/services/calendar/calendar.h ${src}/services/calendar/calendar.cpp
+        ${src}/services/calendar/googlecalendar.h ${src}/services/calendar/googlecalendar.cpp
         ${src}/services/launcher/launchersearch.h ${src}/services/launcher/launchersearch.cpp
         ${src}/services/system/systemstats.h ${src}/services/system/systemstats.cpp
         ${src}/services/weather/weather.h ${src}/services/weather/weather.cpp
@@ -126,6 +129,7 @@ target_include_directories(islandshell PUBLIC
     ${src}/services/network
     ${src}/services/bluetooth
     ${src}/services/powerprofiles
+    ${src}/services/gamemode
     ${src}/services/privacy
     ${src}/services/calendar
     ${src}/services/launcher
@@ -145,6 +149,7 @@ target_link_libraries(islandshell PUBLIC
     Qt6::Quick
     Qt6::DBus
     Qt6::Network
+    Qt6Keychain::Qt6Keychain
     LayerShellQt::Interface
     Qt6::GuiPrivate
     PkgConfig::WAYLAND_CLIENT

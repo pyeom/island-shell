@@ -5,7 +5,7 @@
 
 pkgname=island-shell-git
 _name=island-shell
-pkgver=0.1.0.r0.g0000000
+pkgver=0.1.0.r61.g63c4d70
 pkgrel=1
 pkgdesc="Dynamic Island style shell for Hyprland: notifications, launcher, media, calendar"
 arch=(x86_64 aarch64)
@@ -16,6 +16,7 @@ depends=(
     qt6-base qt6-declarative qt6-wayland qt6-svg
     layer-shell-qt
     libpipewire libical libxkbcommon
+    qtkeychain-qt6
     hyprland
 )
 makedepends=(git cmake ninja qt6-tools qt6-shadertools tomlplusplus)
@@ -25,7 +26,7 @@ optdepends=(
     'networkmanager: network status in quick settings'
     'bluez: Bluetooth in quick settings'
     'power-profiles-daemon: power profile selector'
-    'vdirsyncer: sync Google/CalDAV calendars to local files'
+    'vdirsyncer: sync CalDAV calendars (iCloud, Nextcloud...) to local files'
     'hyprlock: default lock command'
     'python-pywal: theme colors from the wallpaper'
     'wtype: type emoji from the launcher into the focused window'

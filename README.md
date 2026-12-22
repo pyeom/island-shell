@@ -50,8 +50,9 @@ volume OSD with one native C++/Qt process. Everything is configured in one
 | **Quick settings** | Network management (Ethernet, Wi-Fi, VPN, saved profiles with IP and DNS), Bluetooth, night light, do-not-disturb, live activities on or off, volume per device and per app, microphone, brightness, power profile and pending updates. |
 | **System tray** | Status icons of Discord, Steam, nm-applet and other apps, with their menus inside the island. |
 | **Power modes** | Power saver and performance turn off Hyprland's animations, blur and shadows and the island's animations, and put them back afterwards. |
+| **Game mode** | Hyprland's effects off and the island out of a fullscreen game's way, so Hyprland can scan it out directly. On by itself for fullscreen games, or from quick settings and `islandctl gamemode`. |
 | **Updates** | Counts pending updates from the repos and the AUR with paru, yay or pacman, and upgrades in your terminal with one click. |
-| **Calendar** | Local `.ics` and vdirsyncer calendars in the island and as a month view in the settings window. |
+| **Calendar** | Google Calendar synced both ways, plus local `.ics` and vdirsyncer calendars, in the island and as a month view in the settings window where you add, edit and delete events. |
 | **Media** | Controls for any MPRIS player, album art, and media keys that follow the player the island shows. |
 | **Live Activities** | Progress from scripts, downloads and terminal commands, pushed with `islandctl` or D-Bus. |
 | **System** | CPU, GPU, RAM and SSD gauges with temperatures, battery levels, and alerts when something stays hot or runs low. |
@@ -68,6 +69,7 @@ volume OSD with one native C++/Qt process. Everything is configured in one
 - [Quick settings](#quick-settings)
 - [Per-app volume](#per-app-volume)
 - [Power modes](#power-modes)
+- [Game mode](#game-mode)
 - [Updates](#updates)
 - [Dashboard](#dashboard)
 - [Calendar](#calendar)
@@ -195,6 +197,41 @@ runtime and puts your values back when you leave the profile, when
 Hyprland reloads its config and when the island quits; your config files
 never change.
 
+### Game mode
+
+Game mode frees the GPU for a game. While it is on:
+
+- Hyprland's blur, shadows, glow and animations are off, and inactive
+  windows are opaque (`decoration:inactive_opacity = 1`).
+- On a monitor with a fullscreen window, the island unmaps its surface.
+  Any overlay surface on that monitor, even a transparent one, keeps
+  Hyprland from scanning the window out directly, so it would compose
+  every frame. The island comes back for critical notifications and for
+  what you open yourself (launcher, power menu, `islandctl expand`), then
+  leaves again.
+- The island's animations and the media bars stop.
+- A gamepad icon sits next to the clock on the other monitors.
+
+Turn it on from quick settings, `keybinds.game_mode`, or
+`islandctl gamemode on|off|toggle` (`islandctl gamemode` prints the
+state). `on` and `off` do nothing when it is already in that state, so
+a launcher can call them around every game; in Lutris, set the
+pre-launch script to `islandctl gamemode on` and the post-exit script to
+`islandctl gamemode off`.
+
+With `[game_mode] auto = true` (the default) it also turns on while a
+window whose class matches `[game_mode] classes` is fullscreen, and off
+when no such window is left. Turning it off by hand during a game keeps
+it off until that game leaves fullscreen; turning it on by hand keeps it
+on until you turn it off.
+
+The options go back to the values they had before: your config's, or a
+power mode's if one changed them. Game mode wins over power modes while
+both want the same option. If Hyprland reloads its config, the island
+applies game mode again over the reloaded values. If the island crashes,
+it puts the options back (and keeps a game mode you turned on) when it
+starts again.
+
 ### Updates
 
 The button at the bottom of quick settings shows how many updates are
@@ -226,16 +263,56 @@ dashboard.
 The Calendar page of the settings window (`islandctl settings calendar`)
 shows any month with its events. Click a day for its events and an event
 for its details: time, calendar, location, description and its `.ics` file.
-Double-click a day, or press New event, to add one there.
+Double-click a day, or press New event, to add one there. Edit and Delete
+change an event; for one that repeats they ask whether the change is for
+that day only or for the whole series (moving a weekly event to another
+day moves the series with it).
 
 <img src="docs/images/settings-event.png" width="720" alt="One event in detail: Cine con Ana, Tuesday 20:00 to 22:00, Personal, Cinemark">
 
 <img src="docs/images/event-form.png" width="640" alt="New calendar event form in the island with date, time, duration and calendar">
 
-The island reads local calendars (vdir collections or folders of `.ics`
-files) and never talks to calendar servers itself. Without any, events you
-add go to a local calendar in `~/.local/share/calendars/local`. To show
-Google, iCloud, Nextcloud or any CalDAV calendar, sync it with
+The island reads local calendars: vdir collections or folders of `.ics`
+files. Without any, events you add go to a local calendar in
+`~/.local/share/calendars/local`.
+
+#### Google Calendar
+
+Island Shell syncs a Google account by itself, both ways: events from
+Google show up in the island, and the ones you add, edit or delete in it go
+to Google. It needs an OAuth client of your own, made once in the Google
+Cloud console (free, about five minutes):
+
+1. Open [console.cloud.google.com](https://console.cloud.google.com/) and
+   create a project.
+2. In **APIs & Services → Library**, enable the **Google Calendar API**
+   (the list of your calendars) and the **CalDAV API** (the events).
+3. In **Google Auth Platform**, configure the consent screen: an app name,
+   your address, audience **External**. Then, under **Audience**, press
+   **Publish app**. While the app is in *Testing*, Google expires its
+   sign-ins after 7 days and you would have to connect again every week.
+   A published app that nobody verified works for you; Google only warns
+   about it when you sign in.
+4. Under **Clients**, create a client of type **Desktop app** and copy its
+   client ID and client secret.
+5. In the settings window, Calendar page, **Google account**: paste both
+   and press **Connect with Google**. Sign in in the browser; when Google
+   says the app isn't verified, choose *Advanced → Go to (your app name)*.
+
+The client and the sign-in go to the keyring (Secret Service:
+gnome-keyring, KWallet), not to `config.toml`. Each Google calendar is a
+vdir under `~/.local/share/island-shell/google/`, with events from a year
+ago on. The settings page lists them with a switch each
+(`[calendar] google_hidden`); calendars shared with you read-only take no
+new events or edits. Syncs run every `[calendar] google_interval` minutes
+(10), two seconds after you change an event, and with **Sync now**. Changes
+made offline go out at the next sync. When an event changed on both sides
+since the last sync, Google's version wins. **Disconnect** revokes the
+sign-in and deletes the local copies; Google keeps everything.
+
+#### Other calendars
+
+To show iCloud, Nextcloud or any other CalDAV calendar, sync it with
 [vdirsyncer](https://vdirsyncer.pimutils.org/):
 
 ```ini
@@ -261,9 +338,9 @@ fileext = ".ics"
 ```
 
 Then run `vdirsyncer discover && vdirsyncer sync` (and add a timer for
-periodic syncs). `~/.calendars` is in the default `[calendar] paths`. For
-Google Calendar use vdirsyncer's `google_calendar` storage. New events go
-to the local folder, and vdirsyncer uploads them on its next sync.
+periodic syncs). `~/.calendars` is in the default `[calendar] paths`. New
+events and edits go to the local folder, and vdirsyncer uploads them on
+its next sync.
 
 ### Settings window
 
@@ -480,8 +557,8 @@ after Hyprland reloads its config. A bind replaces any other bind on the
 same keys, so it can stay in your Hyprland config as a fallback. Actions:
 `launcher`, `power`, `quick_settings`, `tray`, `settings`, `expand`,
 `collapse`, `media`, `wallpaper`, `wallpaper_random`, `screenshot_region`,
-`screenshot_window`, `screenshot_output`, `dnd`, `notifications_clear`,
-`reload`, `media_play_pause`, `media_next`, `media_previous`, `volume_up`,
+`screenshot_window`, `screenshot_output`, `dnd`, `game_mode`,
+`notifications_clear`, `reload`, `media_play_pause`, `media_next`, `media_previous`, `volume_up`,
 `volume_down`, `volume_mute`, `mic_mute`.
 
 Anything else can be bound in Hyprland to an `islandctl` command:

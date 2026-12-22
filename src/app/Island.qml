@@ -10,6 +10,8 @@ Item {
     property bool focused: false
     // A fullscreen window on this monitor (game, video). See [island] fullscreen.
     property bool fullscreen: false
+    // [island] fullscreen; game mode hides everything but what must show.
+    readonly property string fullscreenPolicy: GameMode.active ? "hide" : Config.fullscreen
 
     // compact | peek | expanded
     property string mode: "compact"
@@ -34,9 +36,9 @@ Item {
         // Out of the picture while a screenshot is being taken.
         if (Screenshots.capturing)
             return true
-        if (!fullscreen || modal || Config.fullscreen === "show")
+        if (!fullscreen || modal || root.fullscreenPolicy === "show")
             return false
-        if (Config.fullscreen === "hide")
+        if (root.fullscreenPolicy === "hide")
             return !critical && !(expanded && expandTarget !== null)
         return !expanded && (!primary || primary.ambient)
     }
@@ -252,7 +254,7 @@ Item {
         id: bubble
 
         readonly property bool shown: !!root.secondary && !root.expanded
-                                      && !(root.fullscreen && Config.fullscreen !== "show"
+                                      && !(root.fullscreen && root.fullscreenPolicy !== "show"
                                            && (root.secondary.ambient || root.hidden))
         property Activity activity: null
 
@@ -329,7 +331,7 @@ Item {
         target: ActivityRegistry
         function onAlertRequested(activity: Activity, durationMs: int) {
             // "hide" mode: only critical notifications interrupt fullscreen.
-            const quiet = root.fullscreen && Config.fullscreen === "hide"
+            const quiet = root.fullscreen && root.fullscreenPolicy === "hide"
                           && !(activity.name === "notification" && Notifications.current.urgency >= 2)
             if (!quiet && arbiter.eligible(activity) && root.expand(activity))
                 root.hold(durationMs)
@@ -350,7 +352,7 @@ Item {
         // Media keys show the player, on this monitor only. Later, so the
         // media activity is active (it keeps itself up on the same signal).
         function onMediaControlled(action: string) {
-            if (!root.focused || (root.fullscreen && Config.fullscreen === "hide"))
+            if (!root.focused || (root.fullscreen && root.fullscreenPolicy === "hide"))
                 return
             Qt.callLater(() => {
                 if (root.expand(ActivityRegistry.find("media")))

@@ -84,8 +84,9 @@ search_url = ""
 
 [calendar]
 # vdir collections (what vdirsyncer writes) or any folders of .ics files,
-# searched recursively. Sync with Google, iCloud, Nextcloud... is up to
-# vdirsyncer; see README.
+# searched recursively. Google Calendar syncs by itself once you connect it
+# in the settings window; iCloud, Nextcloud and other CalDAV servers are up
+# to vdirsyncer. See README.
 paths = ["~/.calendars", "~/.local/share/calendars"]
 # How many days ahead to expand events.
 days = 60
@@ -94,6 +95,11 @@ days = 60
 reminder_minutes = 10
 # Calendar new events go to (display name or folder); empty: the first one.
 default = ""
+# Minutes between Google Calendar syncs (0: only after island changes an
+# event, and with "Sync now"). The account itself lives in the keyring.
+google_interval = 10
+# Google calendar ids not synced (the switches in the settings window).
+google_hidden = []
 
 [system]
 # Alert when a temperature stays at or above these for 10 s (°C, 0 disables).
@@ -239,6 +245,17 @@ hyprland_animations = "keep"
 hyprland_blur = "off"
 hyprland_shadows = "off"
 commands = []
+
+# Game mode (quick settings, islandctl gamemode on|off|toggle): Hyprland's
+# blur, shadows, glow and animations off, inactive windows opaque, the
+# island's animations off, and the island hidden over fullscreen windows so
+# Hyprland can scan them out directly. Everything goes back afterwards.
+[game_mode]
+# Turn on while a window of one of these classes is fullscreen.
+auto = true
+# Window classes (or initial classes) that are games; case-insensitive, *
+# wildcards. "*.exe" covers Wine and Proton games.
+classes = ["gamescope", "steam_app_*", "*.exe"]
 
 # Settings for activities live under [activities.<name>] and are read with
 # Config.get("activities.<name>.<key>", default).

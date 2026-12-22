@@ -39,6 +39,12 @@ icaltimetype toIcal(const QDateTime& dt) {
     return icaltime_from_timet_with_zone(dt.toSecsSinceEpoch(), 0, icaltimezone_get_utc_timezone());
 }
 
+// RECURRENCE-ID with its TZID resolved (VTIMEZONE in the file, else builtin).
+icaltimetype recurrenceIdOf(icalcomponent* e) {
+    icalproperty* p = icalcomponent_get_first_property(e, ICAL_RECURRENCEID_PROPERTY);
+    return p ? icalproperty_get_datetime_with_component(p, e) : icaltime_null_time();
+}
+
 // Key identifying one occurrence: uid + start in UTC seconds.
 QString occurrenceKey(const QString& uid, qint64 utcStart) {
     return uid + u'@' + QString::number(utcStart);
@@ -82,7 +88,7 @@ QList<CalendarEvent> expandEvents(const QByteArray& ics, const QDateTime& from, 
     // Overridden instances first, so the master skips them.
     QSet<QString> overridden;
     events([&](icalcomponent* e) {
-        const icaltimetype rid = icalcomponent_get_recurrenceid(e);
+        const icaltimetype rid = recurrenceIdOf(e);
         if (icaltime_is_null_time(rid))
             return;
         const char* uid = icalcomponent_get_uid(e);
@@ -99,7 +105,11 @@ QList<CalendarEvent> expandEvents(const QByteArray& ics, const QDateTime& from, 
             return;
         const char* uidRaw = icalcomponent_get_uid(e);
         const QString uid = QString::fromUtf8(uidRaw ? uidRaw : "");
-        const bool isOverride = !icaltime_is_null_time(icalcomponent_get_recurrenceid(e));
+        const icaltimetype rid = recurrenceIdOf(e);
+        const bool isOverride = !icaltime_is_null_time(rid);
+        const bool recurring = isOverride ||
+                               icalcomponent_get_first_property(e, ICAL_RRULE_PROPERTY) ||
+                               icalcomponent_get_first_property(e, ICAL_RDATE_PROPERTY);
 
         icaltimetype dtend = icalcomponent_get_dtend(e);
         const bool allDay = dtstart.is_date;
@@ -128,6 +138,7 @@ QList<CalendarEvent> expandEvents(const QByteArray& ics, const QDateTime& from, 
             ev.location = location;
             ev.description = description;
             ev.allDay = allDay;
+            ev.recurring = recurring;
             if (allDay) {
                 // Dates are floating: the same calendar day everywhere.
                 const QDate day = QDateTime::fromSecsSinceEpoch(utc, QTimeZone::UTC).date();
@@ -136,6 +147,13 @@ QList<CalendarEvent> expandEvents(const QByteArray& ics, const QDateTime& from, 
             } else {
                 ev.start = QDateTime::fromSecsSinceEpoch(utc).toLocalTime();
                 ev.end = ev.start.addSecs(std::max<qint64>(duration, 0));
+            }
+            ev.recurrenceId = ev.start;
+            if (isOverride) {
+                const qint64 ridUtc = icaltime_as_timet_with_zone(rid, rid.zone);
+                ev.recurrenceId = rid.is_date
+                    ? QDateTime::fromSecsSinceEpoch(ridUtc, QTimeZone::UTC).date().startOfDay()
+                    : QDateTime::fromSecsSinceEpoch(ridUtc).toLocalTime();
             }
             if (ev.end > from && ev.start < to)
                 out.append(ev);

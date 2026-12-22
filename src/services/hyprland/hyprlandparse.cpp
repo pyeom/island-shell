@@ -1,5 +1,7 @@
 #include "hyprlandparse.h"
 
+#include "notificationrules.h"
+
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -144,25 +146,58 @@ bool isLuaSyntaxError(QByteArrayView reply) {
     return reply.contains("hl.dispatch(") || reply.contains("dispatch in lua");
 }
 
-QByteArray luaSetOption(QStringView option, bool value) {
+namespace {
+QString optionLiteral(const QVariant& value) {
+    if (value.typeId() == QMetaType::Bool)
+        return value.toBool() ? u"true"_s : u"false"_s;
+    return QString::number(value.toDouble(), 'g', 6);
+}
+} // namespace
+
+QByteArray luaSetOption(QStringView option, const QVariant& value) {
     const auto parts = option.split(u':');
-    QString table = value ? QStringLiteral("true") : QStringLiteral("false");
+    QString table = optionLiteral(value);
     for (auto it = parts.crbegin(); it != parts.crend(); ++it)
         table = QStringLiteral("{ %1 = %2 }").arg(it->toString(), table);
     return "eval hl.config(" + table.toUtf8() + ")";
 }
 
-QByteArray confSetOption(QStringView option, bool value) {
-    return "keyword " + option.toUtf8() + (value ? " true" : " false");
+QByteArray confSetOption(QStringView option, const QVariant& value) {
+    return "keyword " + option.toUtf8() + ' ' + optionLiteral(value).toUtf8();
 }
 
-std::optional<bool> parseBoolOption(const QByteArray& json) {
+std::optional<QVariant> parseOptionValue(const QByteArray& json, QMetaType::Type type) {
     const auto obj = QJsonDocument::fromJson(json).object();
-    if (obj.contains(u"bool"))
-        return obj.value(u"bool").toBool();
-    if (obj.contains(u"int"))
-        return obj.value(u"int").toInt() != 0;
+    for (const auto key : {u"bool", u"int", u"float"}) {
+        if (!obj.contains(key))
+            continue;
+        const auto v = obj.value(key);
+        if (type == QMetaType::Bool)
+            return QVariant(v.isBool() ? v.toBool() : v.toDouble() != 0);
+        return QVariant(v.isBool() ? (v.toBool() ? 1.0 : 0.0) : v.toDouble());
+    }
     return std::nullopt;
+}
+
+QStringList fullscreenGames(QByteArrayView clients, const QStringList& patterns) {
+    QStringList out;
+    for (const auto& value : parseArray(clients)) {
+        const auto c = value.toObject();
+        // "fullscreen" is a bit mask: 1 maximized, 2 fullscreen.
+        if (!(c[u"fullscreen"].toInt() & 2) || !c[u"mapped"].toBool(true) || c[u"hidden"].toBool(false))
+            continue;
+        const auto cls = c[u"class"].toString();
+        const auto initial = c[u"initialClass"].toString();
+        for (const auto& pattern : patterns) {
+            const auto p = pattern.toStdString();
+            if ((!cls.isEmpty() && wildcardMatch(p, cls.toStdString())) ||
+                (!initial.isEmpty() && wildcardMatch(p, initial.toStdString()))) {
+                out.append(cls.isEmpty() ? initial : cls);
+                break;
+            }
+        }
+    }
+    return out;
 }
 
 } // namespace island::hypr

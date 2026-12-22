@@ -20,6 +20,7 @@ class ShellControl : public QObject, protected QDBusContext {
 
     // D-Bus properties (names fixed by the interface).
     Q_PROPERTY(bool Dnd READ dnd)
+    Q_PROPERTY(bool GameMode READ gameMode)
     Q_PROPERTY(QString Version READ version)
     // QML-facing.
     Q_PROPERTY(bool dnd READ dnd WRITE SetDnd NOTIFY dndChanged)
@@ -37,6 +38,7 @@ public:
 
     bool dnd() const { return m_dnd; }
     QString version() const;
+    bool gameMode() const;
 
     // Opens the settings window on a page ("calendar"), with page-specific
     // arguments (calendar: { uid, start } of an event to show).
@@ -51,6 +53,7 @@ public slots:
     void Collapse();
     void Reload();
     void SetDnd(bool enabled);
+    void SetGameMode(bool enabled);
     void ShowPower();
     void ShowQuickSettings();
     void ShowQuickSettingsPage(const QString& page);

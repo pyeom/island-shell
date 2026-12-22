@@ -6,6 +6,7 @@
 #include "config.h"
 #include "screenshots.h"
 #include "controladaptor.h"
+#include "gamemode.h"
 #include "mpris.h"
 #include "theme.h"
 #include "useractivities.h"
@@ -77,6 +78,14 @@ void ShellControl::SetDnd(bool enabled) {
         return;
     m_dnd = enabled;
     emit dndChanged();
+}
+
+bool ShellControl::gameMode() const {
+    return GameMode::instance()->active();
+}
+
+void ShellControl::SetGameMode(bool enabled) {
+    GameMode::instance()->setActive(enabled);
 }
 
 void ShellControl::ShowPower() {

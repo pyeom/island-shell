@@ -3,6 +3,7 @@
 #include <QTest>
 
 using namespace island::hypr;
+using namespace Qt::StringLiterals;
 
 class TestHyprlandParse : public QObject {
     Q_OBJECT
@@ -15,9 +16,31 @@ private slots:
                  QByteArray("eval hl.config({ animations = { enabled = true } })"));
         QCOMPARE(confSetOption(u"decoration:shadow:enabled", false),
                  QByteArray("keyword decoration:shadow:enabled false"));
-        QCOMPARE(parseBoolOption(R"({"option": "animations:enabled", "bool": true, "set": true })"), true);
-        QCOMPARE(parseBoolOption(R"({"option": "animations:enabled", "int": 0})"), false);
-        QVERIFY(!parseBoolOption("no such option"));
+        QCOMPARE(luaSetOption(u"decoration:inactive_opacity", 1.0),
+                 QByteArray("eval hl.config({ decoration = { inactive_opacity = 1 } })"));
+        QCOMPARE(confSetOption(u"decoration:inactive_opacity", 0.8),
+                 QByteArray("keyword decoration:inactive_opacity 0.8"));
+        const auto b = QMetaType::Bool;
+        QCOMPARE(parseOptionValue(R"({"option": "animations:enabled", "bool": true, "set": true })", b),
+                 QVariant(true));
+        QCOMPARE(parseOptionValue(R"({"option": "animations:enabled", "int": 0})", b), QVariant(false));
+        QCOMPARE(parseOptionValue(R"({"option": "decoration:inactive_opacity", "float": 0.800000, "set": true })",
+                                  QMetaType::Double),
+                 QVariant(0.8));
+        QVERIFY(!parseOptionValue("no such option", b));
+    }
+
+    void gameWindows() {
+        const QByteArray clients = R"([
+            {"class": "gamescope", "initialClass": "gamescope", "fullscreen": 2, "mapped": true},
+            {"class": "steam_app_1234", "fullscreen": 1},
+            {"class": "firefox", "fullscreen": 2},
+            {"class": "", "initialClass": "wow.exe", "fullscreen": 3},
+            {"class": "Steam_App_99", "fullscreen": 2, "hidden": true}
+        ])";
+        const QStringList patterns{u"gamescope"_s, u"steam_app_*"_s, u"*.exe"_s};
+        QCOMPARE(fullscreenGames(clients, patterns), (QStringList{u"gamescope"_s, u"wow.exe"_s}));
+        QVERIFY(fullscreenGames(clients, {}).isEmpty());
     }
 
     void eventLine() {

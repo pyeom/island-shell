@@ -26,7 +26,7 @@
 <context>
     <name>QuickSettingsPanel</name>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="233"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="244"/>
         <source>%n active</source>
         <translation>
             <numerusform>%n active</numerusform>
@@ -34,7 +34,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="254"/>
         <source>%n app(s)</source>
         <translation>
             <numerusform>%n app</numerusform>
@@ -42,7 +42,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="414"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="425"/>
         <source>%n update(s)</source>
         <translation>
             <numerusform>%n update</numerusform>

@@ -105,6 +105,10 @@ Window {
                 { key: "calendar.reminder_minutes", label: qsTr("Remind before (minutes)"), kind: "int", def: 10, from: 0, to: 1440 },
                 { key: "calendar.days", label: qsTr("Days ahead"), kind: "int", def: 60, from: 1, to: 730 },
             ]},
+            { title: qsTr("Google Calendar"), options: [
+                { key: "calendar.google_interval", label: qsTr("Sync every (minutes)"), kind: "int", def: 10, from: 0, to: 1440,
+                  hint: qsTr("0: only after changes and with Sync now") },
+            ]},
         ]},
         { title: qsTr("Weather"), icon: "weather-few-clouds-symbolic", groups: [
             { title: qsTr("Forecast"), options: [
@@ -131,7 +135,7 @@ Window {
                 { key: "updates.interval", label: qsTr("Check every (minutes)"), kind: "int", def: 60, from: 0, to: 10080, step: 15 },
             ]},
         ]},
-        { key: "power_modes", title: qsTr("Power modes"), icon: "speedometer", groups: [
+        { key: "power_modes", title: qsTr("Power && game modes"), icon: "speedometer", groups: [
             { title: qsTr("Power saver"), options: [
                 { key: "power_modes.power-saver.island_animations", label: qsTr("Island animations"), kind: "choice", def: "off",
                   choices: [["keep", qsTr("As configured")], ["full", qsTr("Springs")], ["reduced", qsTr("Reduced")], ["off", qsTr("Off")]] },
@@ -156,7 +160,12 @@ Window {
                 { key: "power_modes.performance.hyprland_shadows", label: qsTr("Hyprland shadows"), kind: "choice", def: "off", choices: win.keepOnOff },
                 { key: "power_modes.performance.commands", label: qsTr("Commands on entering"), kind: "list", def: [] },
             ]},
-        ], note: qsTr("Each power profile (quick settings) can turn effects off while it is active. \"As configured\" leaves your Hyprland and island config alone; the island puts every value back when you leave the profile.") },
+            { title: qsTr("Game mode"), options: [
+                { key: "game_mode.auto", label: qsTr("Turn on while a game is fullscreen"), kind: "bool", def: true },
+                { key: "game_mode.classes", label: qsTr("Game window classes"), kind: "list",
+                  def: ["gamescope", "steam_app_*", "*.exe"], hint: qsTr("* wildcards") },
+            ]},
+        ], note: qsTr("Game mode (quick settings, islandctl gamemode) turns Hyprland's blur, shadows, glow and animations off, makes inactive windows opaque, and hides the island over fullscreen windows so Hyprland can show them directly. Everything goes back when it ends. Each power profile (quick settings) can turn effects off while it is active. \"As configured\" leaves your Hyprland and island config alone; the island puts every value back when you leave the profile.") },
         { title: qsTr("Screenshots && wallpaper"), icon: "camera-photo-symbolic", groups: [
             { title: qsTr("Screenshots"), options: [
                 { key: "screenshots.directory", label: qsTr("Screenshot folder"), kind: "text", def: "~/Pictures/Screenshots" },
@@ -259,6 +268,7 @@ Window {
             ]},
             { title: qsTr("Notifications"), options: [
                 { key: "keybinds.dnd", label: qsTr("Do not disturb"), kind: "key" },
+                { key: "keybinds.game_mode", label: qsTr("Game mode"), kind: "key" },
                 { key: "keybinds.notifications_clear", label: qsTr("Clear notifications"), kind: "key" },
             ]},
         ], note: qsTr("The island adds these binds to Hyprland while it runs; any other bind on the same keys is replaced. Recording pauses Hyprland's binds until you press a key, or Esc to cancel.") },

@@ -91,10 +91,29 @@ void IslandWindow::setKeyboardMode(KeyboardMode mode) {
     emit keyboardModeChanged();
 }
 
+void IslandWindow::setSuspended(bool suspended) {
+    if (m_suspended == suspended)
+        return;
+    m_suspended = suspended;
+    if (m_complete) {
+        if (suspended) {
+            hide();
+        } else {
+            show();
+            // A new surface: its input region starts out as the whole surface.
+            m_inputEmpty = false;
+            setMask(QRegion());
+            applyMask();
+        }
+    }
+    emit suspendedChanged();
+}
+
 void IslandWindow::componentComplete() {
     m_complete = true;
     applyMask();
-    show();
+    if (!m_suspended)
+        show();
 }
 
 bool IslandWindow::setEmptyInputRegion() {

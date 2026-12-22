@@ -16,7 +16,8 @@ ColumnLayout {
     property date month: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
     property date selected: _day(new Date())
     property var event: null // the event shown in detail
-    property bool adding: false
+    property bool adding: false // the form is open
+    property var editing: null // the event the form edits; null: a new one
 
     readonly property int firstWeekday: Qt.locale().firstDayOfWeek % 7 // 0 = Sunday
     readonly property date gridStart: {
@@ -61,6 +62,15 @@ ColumnLayout {
              : from + " – " + e.end.toLocaleDateString(Qt.locale(), "ddd d MMM") + " " + to
     }
 
+    function remove(series: bool) {
+        const e = cal.event
+        if (!Calendar.deleteEvent(e.path, e.uid, e.recurrenceId, series)) {
+            deleteError.text = qsTr("Could not delete the event.")
+            return
+        }
+        cal.event = null
+    }
+
     onArgsChanged: {
         if (!args || !args.uid)
             return
@@ -103,6 +113,7 @@ ColumnLayout {
             enabled: Calendar.collections.length > 0 || Config.get("calendar.paths", []).length > 0
             onClicked: {
                 cal.event = null
+                cal.editing = null
                 cal.adding = true
             }
         }
@@ -207,6 +218,7 @@ ColumnLayout {
                     onDoubleClicked: {
                         cal.select(cell.day)
                         cal.event = null
+                        cal.editing = null
                         cal.adding = true
                     }
                 }
@@ -277,6 +289,9 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: cal.event !== null && !cal.adding
         implicitHeight: detail.implicitHeight + 32
+        onVisibleChanged: confirmDelete = false
+
+        property bool confirmDelete: false
         radius: 12
         color: "#1c1c1c"
 
@@ -326,24 +341,93 @@ ColumnLayout {
                 wrapMode: Text.Wrap
             }
             TextArea {
+                id: descriptionView
                 Layout.fillWidth: true
                 visible: !!cal.event && !!cal.event.description
-                text: cal.event ? cal.event.description : ""
+                // Links open in the browser; Google's bold and breaks stay.
+                text: cal.event ? Calendar.descriptionHtml(cal.event.description) : ""
                 readOnly: true
                 wrapMode: TextEdit.Wrap
                 selectByMouse: true
-                textFormat: TextEdit.PlainText
+                textFormat: TextEdit.RichText
+                palette.link: Theme.accent
+                onLinkActivated: link => Apps.openUrl(link)
+                HoverHandler {
+                    cursorShape: descriptionView.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.IBeamCursor
+                }
             }
-            Button {
-                flat: true
-                visible: !!cal.event && !!cal.event.path
-                text: qsTr("Open the .ics file")
-                onClicked: Apps.openUrl("file://" + cal.event.path)
+            Label {
+                visible: !!cal.event && cal.event.readOnly
+                text: qsTr("Read-only calendar")
+                opacity: 0.6
+                font.pixelSize: 12
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: !detailCard.confirmDelete
+                spacing: 8
+                Button {
+                    visible: !!cal.event && !cal.event.readOnly
+                    text: qsTr("Edit")
+                    onClicked: {
+                        cal.editing = cal.event
+                        cal.adding = true
+                    }
+                }
+                Button {
+                    visible: !!cal.event && !cal.event.readOnly
+                    text: qsTr("Delete")
+                    onClicked: detailCard.confirmDelete = true
+                }
+                Item { Layout.fillWidth: true }
+                Button {
+                    flat: true
+                    visible: !!cal.event && !!cal.event.path
+                    text: qsTr("Open the .ics file")
+                    onClicked: Apps.openUrl("file://" + cal.event.path)
+                }
+            }
+            // Deleting asks first; a recurring event asks which ones.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: detailCard.confirmDelete
+                spacing: 8
+                Label {
+                    Layout.fillWidth: true
+                    text: cal.event && cal.event.recurring ? qsTr("Delete this event or the whole series?")
+                                                           : qsTr("Delete this event?")
+                    wrapMode: Text.Wrap
+                }
+                Button {
+                    flat: true
+                    text: qsTr("Cancel")
+                    onClicked: detailCard.confirmDelete = false
+                }
+                Button {
+                    text: cal.event && cal.event.recurring ? qsTr("This event") : qsTr("Delete")
+                    onClicked: cal.remove(false)
+                }
+                Button {
+                    visible: !!cal.event && cal.event.recurring
+                    text: qsTr("All events")
+                    onClicked: cal.remove(true)
+                }
+            }
+            Label {
+                id: deleteError
+                Layout.fillWidth: true
+                visible: text !== ""
+                color: Theme.danger
+                wrapMode: Text.Wrap
+                Connections {
+                    target: cal
+                    function onEventChanged() { deleteError.text = "" }
+                }
             }
         }
     }
 
-    // New event.
+    // New event, or the one being edited.
     Rectangle {
         id: formCard
         Layout.fillWidth: true
@@ -360,21 +444,103 @@ ColumnLayout {
             spacing: 10
 
             property string error: ""
+            readonly property var original: cal.editing
+            readonly property bool recurring: !!original && original.recurring
+            // Editing a recurring event: the whole series, or this one only.
+            property bool series: false
+            // All-day events keep their length when edited.
+            property int allDayDays: 1
 
-            function reset() {
-                summary.text = ""
-                error = ""
+            function pad(n: int): string {
+                return String(n).padStart(2, "0")
             }
 
-            // Fields start from the selected day each time the form opens.
+            function open() {
+                error = ""
+                series = false
+                const e = cal.editing // not `original`: its binding may not have caught up
+                if (e) {
+                    summary.text = e.summary
+                    location.text = e.location
+                    description.text = e.description
+                    allDay.checked = e.allDay
+                    date.text = Qt.formatDate(e.start, "yyyy-MM-dd")
+                    startTime.text = e.allDay ? "09:00" : Qt.formatTime(e.start, "HH:mm")
+                    endTime.text = e.allDay ? "10:00" : Qt.formatTime(e.end, "HH:mm")
+                    allDayDays = e.allDay ? Math.max(1, Math.round((e.end - e.start) / 86400000)) : 1
+                } else {
+                    summary.text = ""
+                    location.text = ""
+                    description.text = ""
+                    allDay.checked = false
+                    date.text = Qt.formatDate(cal.selected, "yyyy-MM-dd")
+                    startTime.text = "09:00"
+                    endTime.text = "10:00"
+                    allDayDays = 1
+                }
+                summary.forceActiveFocus()
+            }
+
+            function close() {
+                cal.adding = false
+                cal.editing = null
+            }
+
+            function save() {
+                const d = date.text.split("-").map(Number)
+                const s = startTime.text.split(":").map(Number)
+                const e = endTime.text.split(":").map(Number)
+                const start = allDay.checked ? new Date(d[0], d[1] - 1, d[2])
+                                             : new Date(d[0], d[1] - 1, d[2], s[0], s[1])
+                let end = allDay.checked ? new Date(d[0], d[1] - 1, d[2] + allDayDays)
+                                         : new Date(d[0], d[1] - 1, d[2], e[0], e[1])
+                if (!allDay.checked && end <= start) // ends after midnight
+                    end = new Date(end.getTime() + 24 * 3600 * 1000)
+                if (summary.text.trim() === "") {
+                    error = qsTr("The event needs a title.")
+                    return
+                }
+                if (isNaN(start.getTime()) || isNaN(end.getTime()) || d[1] < 1 || d[1] > 12
+                        || s[0] > 23 || s[1] > 59 || e[0] > 23 || e[1] > 59) {
+                    error = qsTr("Check the date and times.")
+                    return
+                }
+                if (original) {
+                    if (!Calendar.updateEvent(original.path, original.uid, original.recurrenceId, series,
+                                              summary.text, start, end, allDay.checked,
+                                              location.text, description.text)) {
+                        error = qsTr("Could not save the event.")
+                        return
+                    }
+                    const uid = original.uid
+                    close()
+                    cal.select(start)
+                    const found = Calendar.findEvent(uid, start)
+                    cal.event = found && found.uid ? found : null
+                    return
+                }
+                const path = Calendar.collections.length > 0
+                           ? Calendar.collections[collection.currentIndex].path : ""
+                if (!Calendar.addEvent(summary.text, start, end, allDay.checked, path,
+                                       location.text, description.text)) {
+                    error = qsTr("Could not save the event.")
+                    return
+                }
+                close()
+                cal.select(start)
+            }
+
+            // Fields start from the selected day, or the event, each time
+            // the form opens.
             Connections {
                 target: cal
                 function onAddingChanged() {
-                    if (cal.adding) {
-                        form.reset()
-                        date.text = Qt.formatDate(cal.selected, "yyyy-MM-dd")
-                        summary.forceActiveFocus()
-                    }
+                    if (cal.adding)
+                        form.open()
+                }
+                function onEditingChanged() {
+                    if (cal.adding)
+                        form.open()
                 }
             }
 
@@ -382,13 +548,13 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Label {
                     Layout.fillWidth: true
-                    text: qsTr("New event")
+                    text: form.original ? qsTr("Edit event") : qsTr("New event")
                     font.pixelSize: 18
                     font.weight: Font.DemiBold
                 }
                 ToolButton {
                     icon.source: Icons.source("window-close-symbolic", "window-close")
-                    onClicked: cal.adding = false
+                    onClicked: form.close()
                 }
             }
 
@@ -396,7 +562,7 @@ ColumnLayout {
                 id: summary
                 Layout.fillWidth: true
                 placeholderText: qsTr("Title")
-                onAccepted: add.clicked()
+                onAccepted: form.save()
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -425,16 +591,54 @@ ColumnLayout {
                 Switch {
                     id: allDay
                     text: qsTr("All day")
+                    // A series stays all-day or timed.
+                    enabled: !(form.recurring && form.series)
                 }
+            }
+            TextField {
+                id: location
+                Layout.fillWidth: true
+                placeholderText: qsTr("Location")
+                onAccepted: form.save()
+            }
+            TextArea {
+                id: description
+                Layout.fillWidth: true
+                Layout.minimumHeight: 70
+                placeholderText: qsTr("Notes")
+                wrapMode: TextEdit.Wrap
+                textFormat: TextEdit.PlainText
             }
             RowLayout {
                 Layout.fillWidth: true
+                visible: !form.original
                 spacing: 10
                 Label { text: qsTr("Calendar") }
                 ComboBox {
                     id: collection
                     Layout.fillWidth: true
                     model: Calendar.collections.length > 0 ? Calendar.collections.map(c => c.name) : [qsTr("Local")]
+                }
+            }
+            // Recurring: which events the change is for.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: form.recurring
+                spacing: 10
+                Label { text: qsTr("Change") }
+                RadioButton {
+                    text: qsTr("This event")
+                    checked: !form.series
+                    onClicked: form.series = false
+                }
+                RadioButton {
+                    text: qsTr("All events")
+                    checked: form.series
+                    onClicked: {
+                        form.series = true
+                        if (form.original)
+                            allDay.checked = form.original.allDay
+                    }
                 }
             }
             Label {
@@ -449,41 +653,208 @@ ColumnLayout {
                 Button {
                     flat: true
                     text: qsTr("Cancel")
-                    onClicked: cal.adding = false
+                    onClicked: form.close()
                 }
                 Button {
-                    id: add
                     highlighted: true
-                    text: qsTr("Add")
-                    onClicked: {
-                        const d = date.text.split("-").map(Number)
-                        const s = startTime.text.split(":").map(Number)
-                        const e = endTime.text.split(":").map(Number)
-                        const start = allDay.checked ? new Date(d[0], d[1] - 1, d[2])
-                                                     : new Date(d[0], d[1] - 1, d[2], s[0], s[1])
-                        let end = allDay.checked ? new Date(d[0], d[1] - 1, d[2] + 1)
-                                                 : new Date(d[0], d[1] - 1, d[2], e[0], e[1])
-                        if (!allDay.checked && end <= start) // ends after midnight
-                            end = new Date(end.getTime() + 24 * 3600 * 1000)
-                        if (summary.text.trim() === "") {
-                            form.error = qsTr("The event needs a title.")
-                            return
-                        }
-                        if (isNaN(start.getTime()) || isNaN(end.getTime()) || d[1] < 1 || d[1] > 12
-                                || s[0] > 23 || s[1] > 59 || e[0] > 23 || e[1] > 59) {
-                            form.error = qsTr("Check the date and times.")
-                            return
-                        }
-                        const path = Calendar.collections.length > 0
-                                   ? Calendar.collections[collection.currentIndex].path : ""
-                        if (!Calendar.addEvent(summary.text, start, end, allDay.checked, path)) {
-                            form.error = qsTr("Could not save the event.")
-                            return
-                        }
-                        cal.adding = false
-                        cal.select(start)
+                    text: form.original ? qsTr("Save") : qsTr("Add")
+                    onClicked: form.save()
+                }
+            }
+        }
+    }
+
+    // The Google account: connect, pick calendars, sync.
+    Label {
+        Layout.topMargin: 12
+        text: qsTr("Google account")
+        font.pixelSize: 13
+        font.weight: Font.DemiBold
+        opacity: 0.7
+    }
+    Rectangle {
+        id: googleCard
+        Layout.fillWidth: true
+        implicitHeight: google.implicitHeight + 32
+        radius: 12
+        color: "#1c1c1c"
+
+        property bool confirmDisconnect: false
+
+        ColumnLayout {
+            id: google
+            x: 16
+            y: 16
+            width: parent.width - 32
+            spacing: 10
+
+            readonly property string gstate: GoogleCalendar.state
+
+            Label {
+                Layout.fillWidth: true
+                visible: google.gstate === "loading"
+                text: qsTr("Reading the keyring…")
+                opacity: 0.6
+            }
+
+            // Not connected.
+            Label {
+                Layout.fillWidth: true
+                visible: google.gstate === "disconnected"
+                text: qsTr("Sync your Google calendars both ways: their events show up here, and what you add, edit or delete here goes to Google.")
+                wrapMode: Text.Wrap
+            }
+            Label {
+                Layout.fillWidth: true
+                visible: google.gstate === "disconnected"
+                text: qsTr("It needs your own OAuth client: a Desktop app client from the Google Cloud console, with the Google Calendar API and the CalDAV API enabled. The README explains it step by step.")
+                wrapMode: Text.Wrap
+                opacity: 0.6
+                font.pixelSize: 12
+            }
+            TextField {
+                id: clientId
+                Layout.fillWidth: true
+                visible: google.gstate === "disconnected"
+                placeholderText: qsTr("Client ID")
+                text: GoogleCalendar.clientId
+            }
+            TextField {
+                id: clientSecret
+                Layout.fillWidth: true
+                visible: google.gstate === "disconnected"
+                placeholderText: qsTr("Client secret")
+                echoMode: TextInput.Password
+                onAccepted: connectButton.clicked()
+            }
+            Button {
+                id: connectButton
+                visible: google.gstate === "disconnected"
+                highlighted: true
+                text: qsTr("Connect with Google")
+                enabled: clientId.text.trim() !== "" && clientSecret.text.trim() !== ""
+                onClicked: {
+                    GoogleCalendar.connectAccount(clientId.text, clientSecret.text)
+                    clientSecret.text = ""
+                }
+            }
+
+            // Waiting for the browser.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: google.gstate === "authorizing"
+                spacing: 10
+                BusyIndicator {
+                    running: google.gstate === "authorizing"
+                    Layout.preferredWidth: 28
+                    Layout.preferredHeight: 28
+                }
+                Label {
+                    Layout.fillWidth: true
+                    text: qsTr("Sign in to Google in your browser…")
+                    wrapMode: Text.Wrap
+                }
+                Button {
+                    flat: true
+                    text: qsTr("Open the page again")
+                    onClicked: Qt.openUrlExternally(GoogleCalendar.authUrl)
+                }
+                Button {
+                    flat: true
+                    text: qsTr("Cancel")
+                    onClicked: GoogleCalendar.cancelConnect()
+                }
+            }
+
+            // Connected.
+            RowLayout {
+                Layout.fillWidth: true
+                visible: google.gstate === "connected"
+                spacing: 8
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Label {
+                        Layout.fillWidth: true
+                        text: GoogleCalendar.account
+                        elide: Text.ElideRight
+                        font.weight: Font.Medium
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        text: GoogleCalendar.syncing ? qsTr("Syncing…")
+                            : GoogleCalendar.lastSync.getTime() > 0
+                              ? qsTr("Synced at %1").arg(Qt.formatTime(GoogleCalendar.lastSync, Config.clockFormat))
+                              : qsTr("Not synced yet")
+                        opacity: 0.6
+                        font.pixelSize: 12
                     }
                 }
+                Button {
+                    text: qsTr("Sync now")
+                    enabled: !GoogleCalendar.syncing
+                    onClicked: GoogleCalendar.sync()
+                }
+                Button {
+                    flat: true
+                    visible: !googleCard.confirmDisconnect
+                    text: qsTr("Disconnect")
+                    onClicked: googleCard.confirmDisconnect = true
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                visible: google.gstate === "connected" && googleCard.confirmDisconnect
+                spacing: 8
+                Label {
+                    Layout.fillWidth: true
+                    text: qsTr("Disconnecting removes the copies on this computer; your events stay in Google. Changes not synced yet are lost.")
+                    wrapMode: Text.Wrap
+                }
+                Button {
+                    flat: true
+                    text: qsTr("Cancel")
+                    onClicked: googleCard.confirmDisconnect = false
+                }
+                Button {
+                    text: qsTr("Disconnect")
+                    onClicked: {
+                        googleCard.confirmDisconnect = false
+                        GoogleCalendar.disconnectAccount()
+                    }
+                }
+            }
+            Repeater {
+                model: google.gstate === "connected" ? GoogleCalendar.calendars : []
+                delegate: RowLayout {
+                    id: gcal
+                    required property var modelData
+                    Layout.fillWidth: true
+                    spacing: 10
+                    Rectangle {
+                        Layout.preferredWidth: 10
+                        Layout.preferredHeight: 10
+                        radius: 5
+                        color: gcal.modelData.color || Theme.accent
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        text: gcal.modelData.name + (gcal.modelData.readOnly ? "  ·  " + qsTr("read only") : "")
+                        elide: Text.ElideRight
+                    }
+                    Switch {
+                        checked: gcal.modelData.enabled
+                        onToggled: GoogleCalendar.setCalendarEnabled(gcal.modelData.id, checked)
+                    }
+                }
+            }
+
+            Label {
+                Layout.fillWidth: true
+                visible: GoogleCalendar.error !== ""
+                text: GoogleCalendar.error
+                color: Theme.danger
+                wrapMode: Text.Wrap
             }
         }
     }

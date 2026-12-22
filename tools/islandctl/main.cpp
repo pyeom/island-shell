@@ -45,6 +45,9 @@ commands:
   volume ACTION           up | down (5%) | +N | -N | N (percent) | mute | mic-mute
   dnd on|off|toggle       set do-not-disturb
   dnd                     print do-not-disturb state
+  gamemode on|off|toggle  set game mode (Hyprland effects off, island out of
+                          the way of fullscreen games); on/off are idempotent
+  gamemode                print game mode state
   activities              list registered activities
   reload                  reload config, theme and user activities
   version                 print the shell version
@@ -285,6 +288,24 @@ int main(int argc, char* argv[]) {
         }
         if (arg == u"on" || arg == u"off")
             return check(shell.SetDnd(arg == u"on"));
+        return usage(2);
+    }
+    if (cmd == u"gamemode") {
+        const auto arg = args.value(0);
+        if (arg.isEmpty() || arg == u"toggle") {
+            if (!shell.isValid()) {
+                err() << "islandctl: island-shell is not running\n";
+                return 1;
+            }
+            const bool current = shell.gameMode();
+            if (arg.isEmpty()) {
+                out() << (current ? "on" : "off") << '\n';
+                return 0;
+            }
+            return check(shell.SetGameMode(!current));
+        }
+        if (arg == u"on" || arg == u"off")
+            return check(shell.SetGameMode(arg == u"on"));
         return usage(2);
     }
     return usage(2);

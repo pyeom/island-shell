@@ -35,6 +35,10 @@ class IslandWindow : public QQuickWindow, public QQmlParserStatus {
                    keyboardModeChanged)
     Q_PROPERTY(int exclusiveZone READ exclusiveZone WRITE setExclusiveZone NOTIFY
                    exclusiveZoneChanged)
+    // Unmaps the surface (game mode over a fullscreen window): an overlay
+    // surface on the monitor, even an empty one, keeps Hyprland from
+    // scanning the window out directly.
+    Q_PROPERTY(bool suspended READ suspended WRITE setSuspended NOTIFY suspendedChanged)
 
 public:
     enum KeyboardMode {
@@ -61,6 +65,9 @@ public:
     int exclusiveZone() const { return m_exclusiveZone; }
     void setExclusiveZone(int zone);
 
+    bool suspended() const { return m_suspended; }
+    void setSuspended(bool suspended);
+
     void classBegin() override {}
     void componentComplete() override;
 
@@ -70,6 +77,7 @@ signals:
     void focusedChanged();
     void keyboardModeChanged();
     void exclusiveZoneChanged();
+    void suspendedChanged();
 
 private:
     void applyMask();
@@ -83,6 +91,7 @@ private:
     int m_exclusiveZone = 44;
     bool m_complete = false;
     bool m_inputEmpty = false;
+    bool m_suspended = false;
 };
 
 } // namespace island

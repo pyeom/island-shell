@@ -6,6 +6,9 @@
 #include "liveactivities.h"
 #include "notifications.h"
 #include "powermodes.h"
+#include "hyproptions.h"
+#include "gamemode.h"
+#include "googlecalendar.h"
 #include "shellcontrol.h"
 #include "tray.h"
 #include "updates.h"
@@ -41,7 +44,7 @@ bool wantsInfoOnly(int argc, char* argv[]) {
 }
 
 // SIGTERM, SIGINT and SIGHUP quit through the event loop, so aboutToQuit
-// handlers run (PowerModes puts Hyprland's options back). The handler only
+// handlers run (HyprOptions puts Hyprland's options back). The handler only
 // writes to a socket; the notifier does the rest on the main thread.
 int g_signalPipe[2] = {-1, -1};
 volatile std::sig_atomic_t g_signal = 0;
@@ -122,8 +125,13 @@ int main(int argc, char* argv[]) {
         island::DownloadWatch::instance();
         // Checks on its own schedule, not when quick settings first opens.
         island::Updates::instance();
-        // Hyprland effects follow the power profile; one instance does it.
+        // Google Calendar syncs in the background too.
+        island::GoogleCalendar::instance();
+        // Hyprland effects follow the power profile and game mode; one
+        // instance does it.
+        island::HyprOptions::instance();
         island::PowerModes::instance();
+        island::GameMode::instance();
         // Serves org.kde.StatusNotifierWatcher unless waybar or a panel does.
         island::Tray::instance()->start();
         break;

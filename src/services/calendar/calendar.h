@@ -13,8 +13,9 @@ class QJSEngine;
 
 namespace island {
 
-// Events from local calendars (vdir or .ics folders, see [calendar] paths).
-// Syncing with Google, CalDAV, etc. is left to vdirsyncer.
+// Events from local calendars (vdir or .ics folders, see [calendar] paths)
+// and from the Google calendars GoogleCalendar keeps in sync (googleRoot()).
+// Other CalDAV servers are left to vdirsyncer.
 class Calendar : public QObject {
     Q_OBJECT
     QML_ELEMENT
@@ -30,6 +31,9 @@ class Calendar : public QObject {
 
 public:
     static Calendar* create(QQmlEngine*, QJSEngine*);
+    static Calendar* instance() { return create(nullptr, nullptr); }
+    // Where GoogleCalendar keeps its collections (one vdir per calendar).
+    static QString googleRoot();
 
     bool available() const { return !m_files.isEmpty(); }
     int revision() const { return m_revision; }
@@ -42,10 +46,20 @@ public:
     Q_INVOKABLE bool addQuick(const QString& text);
     // Writes a new event (.ics) into `collectionPath` (empty: default).
     Q_INVOKABLE bool addEvent(const QString& summary, const QDateTime& start, const QDateTime& end,
-                              bool allDay, const QString& collectionPath = {});
+                              bool allDay, const QString& collectionPath = {},
+                              const QString& location = {}, const QString& description = {});
+    // Changes the event `uid` in file `path`. For a recurring event,
+    // `recurrenceId` (from the event map) names the occurrence and `series`
+    // says whether the change is for all of them.
+    Q_INVOKABLE bool updateEvent(const QString& path, const QString& uid, const QDateTime& recurrenceId,
+                                 bool series, const QString& summary, const QDateTime& start,
+                                 const QDateTime& end, bool allDay, const QString& location,
+                                 const QString& description);
+    Q_INVOKABLE bool deleteEvent(const QString& path, const QString& uid, const QDateTime& recurrenceId,
+                                 bool series);
 
     // [{ uid, path, summary, location, description, start, end, allDay,
-    // calendar, color }]
+    // calendar, color, recurrenceId, recurring, readOnly }]
     Q_INVOKABLE QVariantList eventsOn(const QDate& day) const;
     // Events overlapping [from, to), any range (the settings window's month).
     Q_INVOKABLE QVariantList eventsBetween(const QDateTime& from, const QDateTime& to) const;
@@ -55,6 +69,9 @@ public:
     Q_INVOKABLE QVariantList upcoming(int limit = 5) const;
     // Days of the month that have events.
     Q_INVOKABLE QList<int> busyDays(int year, int month) const;
+
+    // An event description as rich text with clickable links (richtext.h).
+    Q_INVOKABLE QString descriptionHtml(const QString& description) const;
 
     // Opens the new-event form (EventForm activity) on `day`.
     Q_INVOKABLE void requestNewEvent(const QDate& day) { emit newEventRequested(day); }
@@ -66,6 +83,8 @@ signals:
     void changed();
     void newEventRequested(const QDate& day);
     void soonChanged();
+    // An event file island wrote, changed or removed (for GoogleCalendar).
+    void edited(const QString& path);
 
 private:
     explicit Calendar(QObject* parent = nullptr);
@@ -74,12 +93,16 @@ private:
     static QVariantMap toMap(const CalendarEvent& e);
 
     QString defaultCollection() const;
+    // The paths searched: [calendar] paths, then googleRoot().
+    QStringList roots() const;
+    bool writable(const QString& path) const;
 
     struct Source {
         QString path;
         QByteArray ics;
         QString calendar;
         QString color;
+        bool readOnly = false;
     };
 
     QList<CalendarEvent> m_events; // m_from..m_to

@@ -169,6 +169,7 @@ void Hyprland::refresh() {
                 m_workspaces = std::move(workspaces);
                 emit workspacesChanged();
             }
+            emit clientsChanged(clients);
         });
     });
 }

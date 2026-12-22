@@ -6,6 +6,29 @@ listed here.
 ## Unreleased
 
 ### Added
+- Google Calendar, synced both ways (settings window → Calendar → Google
+  account): OAuth with your own Desktop app client (loopback and PKCE),
+  the client and refresh token in the keyring (qtkeychain, Secret
+  Service), events over Google's CalDAV endpoint into vdirs under
+  `~/.local/share/island-shell/google/`. A switch per calendar
+  (`[calendar] google_hidden`), `[calendar] google_interval`, Sync now,
+  Disconnect. Read-only calendars take no edits. New `GoogleCalendar`
+  singleton; new dependency `qtkeychain-qt6`.
+- Editing and deleting calendar events in the settings window, with
+  location and notes; for a recurring event, this occurrence or the whole
+  series. `Calendar.updateEvent` and `Calendar.deleteEvent`; `addEvent`
+  takes a location and description; event maps gain `recurrenceId`,
+  `recurring` and `readOnly`, and collections `google`. New events' UIDs
+  no longer end in `@island-shell`.
+- Game mode (`islandctl gamemode on|off|toggle`, D-Bus `SetGameMode` and
+  `GameMode`, a quick settings tile, `keybinds.game_mode`, the `GameMode`
+  singleton): Hyprland's blur, shadows, glow and animations off and
+  inactive windows opaque, the island's animations and media bars stopped,
+  and the island's surface unmapped over fullscreen windows so Hyprland
+  can scan them out directly. A gamepad icon next to the clock shows it.
+  Turns on by itself while a fullscreen window matches `[game_mode]
+  classes` (`auto = true`). `on`/`off` are idempotent, for launcher hooks
+  (Lutris pre-launch and post-exit scripts).
 - Network management in quick settings, in place of `nmtui` (the arrow on
   the network tile, or `islandctl quick network`, D-Bus
   `ShowQuickSettingsPage`): Ethernet devices with speed, address and an
@@ -159,6 +182,10 @@ listed here.
   played (1.7% → 0.3% CPU).
 
 ### Changed
+- Power modes and game mode share one record of Hyprland's original
+  option values, saved to `$XDG_STATE_HOME/island-shell/hypr-options.json`
+  while they are changed: an island that crashed puts them back on its next
+  start.
 - `Network.setWatching` nests: each `setWatching(true)` needs its
   `setWatching(false)`, so two views can watch at once.
 - The network tile's arrow shows on Ethernet-only machines too, and a click

@@ -74,6 +74,10 @@ struct CalendarConfig {
     int reminderMinutes = 10;    // show an upcoming event this long before
     // Collection new events go to (display name or folder name); empty: first.
     std::string defaultCalendar;
+    // Minutes between Google Calendar syncs (0: only after changes and by hand).
+    int googleInterval = 10;
+    // Google calendar ids not synced.
+    std::vector<std::string> googleHidden;
 };
 
 struct SystemConfig {
@@ -180,6 +184,16 @@ struct PowerModeConfig {
 // ones (blur, shadows), balanced leaves your config alone.
 std::map<std::string, PowerModeConfig> defaultPowerModes();
 
+// [game_mode]: fewer effects while you play (islandctl gamemode).
+struct GameModeConfig {
+    // Turn on by itself while a window whose class matches `classes` is
+    // fullscreen, off again when it leaves.
+    bool automatic = true;
+    // Window classes (or initial classes) that are games: case-insensitive,
+    // * wildcards. "*.exe" covers Wine and Proton games.
+    std::vector<std::string> classes = {"gamescope", "steam_app_*", "*.exe"};
+};
+
 struct ConfigData {
     IslandConfig island;
     AnimationMode animations = AnimationMode::Full;
@@ -189,6 +203,7 @@ struct ConfigData {
     LauncherConfig launcher;
     PowerConfig power;
     std::map<std::string, PowerModeConfig> powerModes = defaultPowerModes();
+    GameModeConfig gameMode;
     CalendarConfig calendar;
     SystemConfig system;
     WeatherConfig weather;

@@ -2,6 +2,7 @@
 
 #include <QByteArrayView>
 #include <QString>
+#include <QStringList>
 #include <QVariantList>
 
 #include <optional>
@@ -51,14 +52,20 @@ Dispatch exitDispatch();
 // backslashes and "$(...)" pass through unchanged.
 QString luaString(QStringView text);
 
-// Setting a boolean option ("decoration:blur:enabled") at runtime:
+// Setting an option ("decoration:blur:enabled") at runtime. `value` is a
+// bool or a number:
 //   eval hl.config({ decoration = { blur = { enabled = false } } })
 //   keyword decoration:blur:enabled false
-QByteArray luaSetOption(QStringView option, bool value);
-QByteArray confSetOption(QStringView option, bool value);
-// A boolean option's value from `j/getoption` ({"bool": true} or, in older
-// versions, {"int": 1}); nullopt when the reply has neither.
-std::optional<bool> parseBoolOption(const QByteArray& json);
+QByteArray luaSetOption(QStringView option, const QVariant& value);
+QByteArray confSetOption(QStringView option, const QVariant& value);
+// An option's value from `j/getoption`, as `type` (bool or double):
+// {"bool": true}, {"int": 1} (older versions, for booleans too) or
+// {"float": 0.8}. nullopt when the reply has none of them.
+std::optional<QVariant> parseOptionValue(const QByteArray& json, QMetaType::Type type);
+
+// Classes of the fullscreen windows in `j/clients` whose class (or initial
+// class) matches one of `patterns` (case-insensitive, * wildcards).
+QStringList fullscreenGames(QByteArrayView clients, const QStringList& patterns);
 
 // The reply to a hyprland.conf-style dispatch sent to a Lua config.
 bool isLuaSyntaxError(QByteArrayView reply);

@@ -10,6 +10,10 @@ add_library(islandlogic STATIC
     services/apps/desktopentry.h services/apps/desktopentry.cpp
     services/calendar/calendarparse.h services/calendar/calendarparse.cpp
     services/calendar/quickevent.h services/calendar/quickevent.cpp
+    services/calendar/icsedit.h services/calendar/icsedit.cpp
+    services/calendar/richtext.h services/calendar/richtext.cpp
+    services/calendar/caldav.h services/calendar/caldav.cpp
+    services/calendar/googleoauth.h services/calendar/googleoauth.cpp
     services/power/nesteddetect.h services/power/nesteddetect.cpp
     services/privacy/camerascan.h services/privacy/camerascan.cpp
     services/live/progressparse.h services/live/progressparse.cpp

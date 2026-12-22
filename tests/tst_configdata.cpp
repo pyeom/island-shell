@@ -47,6 +47,21 @@ format = "hh:mm AP"
         QCOMPARE(cfg.clock.format, std::string("hh:mm AP"));
     }
 
+    void gameMode() {
+        std::vector<std::string> errors;
+        auto cfg = parseConfig("", errors);
+        QVERIFY(cfg.gameMode.automatic);
+        QCOMPARE(cfg.gameMode.classes.size(), size_t(3));
+        cfg = parseConfig(R"(
+[game_mode]
+auto = false
+classes = ["wow*"]
+)", errors);
+        QVERIFY(errors.empty());
+        QVERIFY(!cfg.gameMode.automatic);
+        QCOMPARE(cfg.gameMode.classes, std::vector<std::string>{"wow*"});
+    }
+
     void syntaxErrorKeepsDefaults() {
         std::vector<std::string> errors;
         const auto cfg = parseConfig("[island\ncompact_width = 3", errors);
@@ -121,6 +136,16 @@ reminder_minutes = 5
         QCOMPARE(cfg.calendar.paths[0], std::string("~/cal"));
         QCOMPARE(cfg.calendar.days, 30);
         QCOMPARE(cfg.calendar.reminderMinutes, 5);
+        QCOMPARE(cfg.calendar.googleInterval, 10);
+        QVERIFY(cfg.calendar.googleHidden.empty());
+
+        errors.clear();
+        cfg = parseConfig("[calendar]\ngoogle_interval = 0\ngoogle_hidden = [\"a@group.calendar.google.com\"]\n", errors);
+        QVERIFY(errors.empty());
+        QCOMPARE(cfg.calendar.googleInterval, 0);
+        QCOMPARE(cfg.calendar.googleHidden.size(), size_t(1));
+        cfg = parseConfig("[calendar]\ngoogle_hidden = \"x\"\n", errors);
+        QCOMPARE(errors.size(), size_t(1));
     }
 
     void searchEngine() {

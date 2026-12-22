@@ -100,6 +100,10 @@ QtObject {
             exclusiveZone: Config.exclusiveZone
             inputRects: island.inputRects
             keyboardMode: island.keyboardMode
+            // Game mode: nothing of the island over a fullscreen window, so
+            // Hyprland can scan the window out directly. It comes back for
+            // what still shows there (critical notifications, the launcher).
+            suspended: GameMode.active && fullscreen && island.hidden
 
             // Catches clicks outside the island while a modal is open.
             property ScrimWindow scrim: ScrimWindow {

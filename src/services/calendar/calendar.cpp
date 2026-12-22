@@ -1,7 +1,9 @@
 #include "calendar.h"
 
 #include "config.h"
+#include "icsedit.h"
 #include "quickevent.h"
+#include "richtext.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -9,6 +11,8 @@
 #include <QFile>
 #include <QJSEngine>
 #include <QLoggingCategory>
+#include <QSaveFile>
+#include <QStandardPaths>
 #include <QUuid>
 
 #include <algorithm>
@@ -31,7 +35,41 @@ QString readMeta(const QString& dir, const char* name) {
     return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()).trimmed() : QString();
 }
 
+bool writeFile(const QString& path, const QByteArray& data) {
+    QSaveFile f(path);
+    if (!f.open(QIODevice::WriteOnly))
+        return false;
+    f.write(data);
+    return f.commit();
+}
+
 } // namespace
+
+QString Calendar::googleRoot() {
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) +
+           QLatin1String("/island-shell/google");
+}
+
+QStringList Calendar::roots() const {
+    QStringList out;
+    for (const auto& configured : Config::instance()->data().calendar.paths)
+        out.append(expandHome(configured));
+    if (QFileInfo(googleRoot()).isDir())
+        out.append(googleRoot());
+    out.removeDuplicates();
+    return out;
+}
+
+bool Calendar::writable(const QString& path) const {
+    // Only files under the calendars island reads, outside read-only ones.
+    const auto file = QFileInfo(path).absoluteFilePath();
+    const auto dir = QFileInfo(file).path();
+    if (QFile::exists(dir + QLatin1String("/readonly")))
+        return false;
+    return std::ranges::any_of(roots(), [&](const QString& root) {
+        return file.startsWith(root + u'/');
+    });
+}
 
 Calendar* Calendar::create(QQmlEngine*, QJSEngine*) {
     static auto* cal = new Calendar(QCoreApplication::instance());
@@ -66,8 +104,8 @@ void Calendar::reload() {
     QList<Source> sources;
     QStringList files;
     QStringList dirs;
-    for (const auto& configured : cfg.paths) {
-        const auto root = expandHome(configured);
+    const auto searched = roots();
+    for (const auto& root : searched) {
         if (!QFileInfo(root).isDir())
             continue;
         dirs.append(root);
@@ -84,11 +122,13 @@ void Calendar::reload() {
             if (name.isEmpty())
                 name = QFileInfo(collection).fileName();
             const auto color = readMeta(collection, "color");
-            Source source{path, f.readAll(), name, color};
+            const bool readOnly = QFile::exists(collection + QLatin1String("/readonly"));
+            Source source{path, f.readAll(), name, color, readOnly};
             for (auto& ev : expandEvents(source.ics, from, to)) {
                 ev.calendar = name;
                 ev.color = color;
                 ev.path = path;
+                ev.readOnly = readOnly;
                 events.append(std::move(ev));
             }
             sources.append(std::move(source));
@@ -103,24 +143,26 @@ void Calendar::reload() {
     m_to = to;
 
     // Collections: folders with a displayname or .ics files (vdir layout),
-    // including empty ones vdirsyncer just created.
+    // including empty ones vdirsyncer just created. Read-only ones (Google
+    // calendars shared with you, holidays) take no new events.
     QVariantList collections;
-    for (const auto& configured : cfg.paths) {
-        const auto root = expandHome(configured);
+    for (const auto& root : searched) {
         QStringList candidates{root};
         for (const auto& sub : QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name))
             candidates.append(root + u'/' + sub);
         for (const auto& dir : candidates) {
             const QDir d(dir);
             if (!d.exists() || (!QFile::exists(dir + QLatin1String("/displayname")) &&
-                                d.entryList({QStringLiteral("*.ics")}, QDir::Files).isEmpty()))
+                                d.entryList({QStringLiteral("*.ics")}, QDir::Files).isEmpty()) ||
+                QFile::exists(dir + QLatin1String("/readonly")))
                 continue;
             auto name = readMeta(dir, "displayname");
             if (name.isEmpty())
                 name = d.dirName();
             collections.append(QVariantMap{{QStringLiteral("name"), name},
                                            {QStringLiteral("path"), dir},
-                                           {QStringLiteral("color"), readMeta(dir, "color")}});
+                                           {QStringLiteral("color"), readMeta(dir, "color")},
+                                           {QStringLiteral("google"), root == googleRoot()}});
         }
     }
     const auto wanted = QString::fromStdString(cfg.defaultCalendar);
@@ -163,6 +205,9 @@ QVariantMap Calendar::toMap(const CalendarEvent& e) {
         {QStringLiteral("allDay"), e.allDay},
         {QStringLiteral("calendar"), e.calendar},
         {QStringLiteral("color"), e.color},
+        {QStringLiteral("recurrenceId"), e.recurrenceId},
+        {QStringLiteral("recurring"), e.recurring},
+        {QStringLiteral("readOnly"), e.readOnly},
     };
 }
 
@@ -191,6 +236,7 @@ QVariantList Calendar::eventsBetween(const QDateTime& from, const QDateTime& to)
             ev.calendar = source.calendar;
             ev.color = source.color;
             ev.path = source.path;
+            ev.readOnly = source.readOnly;
             events.append(std::move(ev));
         }
     }
@@ -248,6 +294,10 @@ QString Calendar::defaultCollection() const {
     return paths.empty() ? QString() : expandHome(paths.back()) + QLatin1String("/local");
 }
 
+QString Calendar::descriptionHtml(const QString& description) const {
+    return descriptionToHtml(description);
+}
+
 QVariantMap Calendar::previewQuick(const QString& text) const {
     QString error;
     const auto e = parseQuickEvent(text, QDateTime::currentDateTime(), &error);
@@ -274,12 +324,16 @@ bool Calendar::addQuick(const QString& text) {
 }
 
 bool Calendar::addEvent(const QString& summary, const QDateTime& start, const QDateTime& end,
-                        bool allDay, const QString& collectionPath) {
+                        bool allDay, const QString& collectionPath, const QString& location,
+                        const QString& description) {
     const auto dir = collectionPath.isEmpty() ? defaultCollection() : collectionPath;
     if (dir.isEmpty() || summary.trimmed().isEmpty() || !start.isValid() || end < start)
         return false;
-    const auto uid = QUuid::createUuid().toString(QUuid::WithoutBraces) + QLatin1String("@island-shell");
-    QuickEvent e{summary.trimmed(), start, end.isValid() ? end : start.addSecs(3600), allDay};
+    // vdir: one event per file, named after its UID (Google's CalDAV wants
+    // the two to match).
+    const auto uid = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    EventFields e{summary.trimmed(), location, description, start,
+                  end.isValid() ? end : start.addSecs(3600), allDay};
     if (allDay) {
         e.start = start.date().startOfDay();
         e.end = std::max(end.date(), start.date().addDays(1)).startOfDay();
@@ -291,14 +345,64 @@ bool Calendar::addEvent(const QString& summary, const QDateTime& start, const QD
         if (name.open(QIODevice::WriteOnly))
             name.write("Local\n");
     }
-    // vdir: one event per file, named after its UID.
-    QFile f(dir + u'/' + uid.section(u'@', 0, 0) + QLatin1String(".ics"));
+    const auto path = dir + u'/' + uid + QLatin1String(".ics");
+    if (!writable(path))
+        return false;
+    QFile f(path);
     if (!f.open(QIODevice::WriteOnly | QIODevice::NewOnly))
         return false;
-    f.write(eventToIcs(e, uid, QDateTime::currentDateTimeUtc()));
+    f.write(newEventIcs(e, uid, QDateTime::currentDateTimeUtc()));
     f.close();
     qCInfo(lcCalendar).noquote() << "added" << e.summary << "to" << dir;
     reload();
+    emit edited(path);
+    return true;
+}
+
+bool Calendar::updateEvent(const QString& path, const QString& uid, const QDateTime& recurrenceId,
+                           bool series, const QString& summary, const QDateTime& start,
+                           const QDateTime& end, bool allDay, const QString& location,
+                           const QString& description) {
+    if (!writable(path))
+        return false;
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+        return false;
+    EventFields e{summary, location, description, start, end, allDay};
+    if (allDay) {
+        e.start = start.date().startOfDay();
+        e.end = std::max(end.date(), start.date().addDays(1)).startOfDay();
+    }
+    const auto ics = editEventIcs(f.readAll(), uid, recurrenceId,
+                                  series ? EditScope::Series : EditScope::Occurrence, e,
+                                  QDateTime::currentDateTimeUtc());
+    f.close();
+    if (!ics || !writeFile(path, *ics))
+        return false;
+    qCInfo(lcCalendar).noquote() << "changed" << summary << "in" << path;
+    reload();
+    emit edited(path);
+    return true;
+}
+
+bool Calendar::deleteEvent(const QString& path, const QString& uid, const QDateTime& recurrenceId,
+                           bool series) {
+    if (!writable(path))
+        return false;
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+        return false;
+    const auto ics = deleteEventIcs(f.readAll(), uid, recurrenceId,
+                                    series ? EditScope::Series : EditScope::Occurrence,
+                                    QDateTime::currentDateTimeUtc());
+    f.close();
+    if (!ics)
+        return false;
+    if (ics->isEmpty() ? !QFile::remove(path) : !writeFile(path, *ics))
+        return false;
+    qCInfo(lcCalendar).noquote() << "deleted" << uid << "from" << path;
+    reload();
+    emit edited(path);
     return true;
 }
 

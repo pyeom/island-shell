@@ -18,7 +18,8 @@ Row {
 
     Timer {
         id: tick
-        running: root.playing && root.visible
+        // Still in game mode: every step is a frame for Hyprland to compose.
+        running: root.playing && root.visible && !GameMode.active
         repeat: true
         interval: 125
         onTriggered: {

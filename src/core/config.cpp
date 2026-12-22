@@ -78,7 +78,16 @@ void Config::setAnimationsOverride(const QString& mode) {
     emit animationsChanged();
 }
 
+void Config::setGameMode(bool on) {
+    if (on == m_gameMode)
+        return;
+    m_gameMode = on;
+    emit animationsChanged();
+}
+
 QString Config::animations() const {
+    if (m_gameMode)
+        return QStringLiteral("off");
     if (!m_animationsOverride.isEmpty())
         return m_animationsOverride;
     switch (m_data.animations) {

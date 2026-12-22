@@ -74,6 +74,8 @@ signals:
     void focusedMonitorChanged();
     void monitorsChanged();
     void workspacesChanged();
+    // `j/clients` as re-read after window and workspace events.
+    void clientsChanged(const QByteArray& json);
     // Every event from the event socket, for services that need more.
     void event(const QString& name, const QString& data);
 

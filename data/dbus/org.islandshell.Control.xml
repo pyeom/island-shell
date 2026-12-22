@@ -21,6 +21,11 @@
     <method name="SetDnd">
       <arg name="enabled" type="b" direction="in"/>
     </method>
+    <!-- Game mode: Hyprland effects off, the island out of the way of
+         fullscreen windows. Setting the current state does nothing. -->
+    <method name="SetGameMode">
+      <arg name="enabled" type="b" direction="in"/>
+    </method>
     <!-- Open the power menu on the focused monitor. -->
     <method name="ShowPower"/>
     <!-- Open quick settings (network, bluetooth, volume, ...) on the focused monitor. -->
@@ -62,6 +67,7 @@
       <arg name="names" type="as" direction="out"/>
     </method>
     <property name="Dnd" type="b" access="read"/>
+    <property name="GameMode" type="b" access="read"/>
     <property name="Version" type="s" access="read"/>
   </interface>
 </node>

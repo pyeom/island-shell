@@ -28,6 +28,9 @@ class TestLauncherSearch : public QObject {
 private slots:
     void initTestCase() {
         qunsetenv("HYPRLAND_INSTANCE_SIGNATURE"); // never talk to the real compositor
+        // Nor read the user's synced Google calendars (Calendar::googleRoot()).
+        qputenv("XDG_DATA_HOME", tmp.filePath(QStringLiteral("data")).toUtf8());
+        qputenv("XDG_STATE_HOME", tmp.filePath(QStringLiteral("state")).toUtf8());
         // A throwaway vdir with one collection, so "+" events have somewhere to go.
         QDir(tmp.path()).mkpath(QStringLiteral("cal/personal"));
         QFile meta(tmp.filePath(QStringLiteral("cal/personal/displayname")));

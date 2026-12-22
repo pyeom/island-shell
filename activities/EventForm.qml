@@ -200,7 +200,7 @@ Activity {
                     visible: Calendar.collections.length === 0
                     width: parent.width
                     wrapMode: Text.Wrap
-                    text: qsTr("Saved to a new local calendar. To sync Google or CalDAV, see the README.")
+                    text: qsTr("Saved to a new local calendar. Connect Google Calendar in the settings window to sync.")
                     color: Theme.secondaryForeground
                     font.pixelSize: 12
                 }

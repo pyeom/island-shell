@@ -18,6 +18,7 @@ set(QT_NO_PRIVATE_MODULE_WARNING ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui GuiPrivate Quick DBus Network LinguistTools)
 find_package(tomlplusplus REQUIRED)
+find_package(Qt6Keychain REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(PIPEWIRE REQUIRED IMPORTED_TARGET libpipewire-0.3)
 pkg_check_modules(LIBICAL REQUIRED IMPORTED_TARGET libical)

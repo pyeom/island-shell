@@ -108,8 +108,8 @@
     </message>
     <message>
         <location filename="../activities/EventForm.qml" line="203"/>
-        <source>Saved to a new local calendar. To sync Google or CalDAV, see the README.</source>
-        <translation>Se guardará en un calendario local nuevo. Para sincronizar con Google o CalDAV, mira el README.</translation>
+        <source>Saved to a new local calendar. Connect Google Calendar in the settings window to sync.</source>
+        <translation>Se guardará en un calendario local nuevo. Conecta Google Calendar en la ventana de ajustes para sincronizar.</translation>
     </message>
     <message>
         <location filename="../activities/EventForm.qml" line="212"/>
@@ -712,7 +712,8 @@
         <location filename="../activities/QuickSettingsPanel.qml" line="202"/>
         <location filename="../activities/QuickSettingsPanel.qml" line="215"/>
         <location filename="../activities/QuickSettingsPanel.qml" line="224"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="232"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="233"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
         <source>Off</source>
         <translation>Desactivado</translation>
     </message>
@@ -723,7 +724,7 @@
     </message>
     <message>
         <location filename="../activities/QuickSettingsPanel.qml" line="200"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="288"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="299"/>
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
@@ -731,7 +732,8 @@
         <location filename="../activities/QuickSettingsPanel.qml" line="204"/>
         <location filename="../activities/QuickSettingsPanel.qml" line="215"/>
         <location filename="../activities/QuickSettingsPanel.qml" line="224"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="234"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="235"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="245"/>
         <source>On</source>
         <translation>Activado</translation>
     </message>
@@ -746,12 +748,17 @@
         <translation>No molestar</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="231"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="232"/>
+        <source>Game mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../activities/QuickSettingsPanel.qml" line="242"/>
         <source>Live activities</source>
         <translation>Live activities</translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="233"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="244"/>
         <source>%n active</source>
         <translation>
             <numerusform>%n activa</numerusform>
@@ -759,12 +766,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="242"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="253"/>
         <source>Tray</source>
         <translation>Bandeja</translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="254"/>
         <source>%n app(s)</source>
         <translation>
             <numerusform>%n app</numerusform>
@@ -772,38 +779,38 @@
         </translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="243"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="254"/>
         <source>No apps</source>
         <translation>Sin apps</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="256"/>
-        <location filename="../activities/QuickSettingsPanel.qml" line="329"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="267"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="340"/>
         <source>Mute</source>
         <translation>Silencio</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="382"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="393"/>
         <source>Power saver</source>
         <translation>Ahorro de energía</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="383"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="394"/>
         <source>Performance</source>
         <translation>Rendimiento</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="384"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="395"/>
         <source>Balanced</source>
         <translation>Equilibrado</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="413"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="424"/>
         <source>Checking…</source>
         <translation>Buscando…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../activities/QuickSettingsPanel.qml" line="414"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="425"/>
         <source>%n update(s)</source>
         <translation>
             <numerusform>%n actualización</numerusform>
@@ -811,17 +818,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="415"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="426"/>
         <source>Couldn&apos;t check</source>
         <translation>No se pudo revisar</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="416"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="427"/>
         <source>Up to date</source>
         <translation>Al día</translation>
     </message>
     <message>
-        <location filename="../activities/QuickSettingsPanel.qml" line="417"/>
+        <location filename="../activities/QuickSettingsPanel.qml" line="428"/>
         <source>Check for updates</source>
         <translation>Buscar actualizaciones</translation>
     </message>
@@ -876,7 +883,7 @@
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="29"/>
-        <location filename="../src/app/Settings.qml" line="194"/>
+        <location filename="../src/app/Settings.qml" line="203"/>
         <source>General</source>
         <translation>General</translation>
     </message>
@@ -907,26 +914,26 @@
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="34"/>
-        <location filename="../src/app/Settings.qml" line="137"/>
-        <location filename="../src/app/Settings.qml" line="145"/>
-        <location filename="../src/app/Settings.qml" line="153"/>
+        <location filename="../src/app/Settings.qml" line="141"/>
+        <location filename="../src/app/Settings.qml" line="149"/>
+        <location filename="../src/app/Settings.qml" line="157"/>
         <source>Springs</source>
         <translation>Resortes</translation>
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="34"/>
-        <location filename="../src/app/Settings.qml" line="137"/>
-        <location filename="../src/app/Settings.qml" line="145"/>
-        <location filename="../src/app/Settings.qml" line="153"/>
+        <location filename="../src/app/Settings.qml" line="141"/>
+        <location filename="../src/app/Settings.qml" line="149"/>
+        <location filename="../src/app/Settings.qml" line="157"/>
         <source>Reduced</source>
         <translation>Reducidas</translation>
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="34"/>
-        <location filename="../src/app/Settings.qml" line="137"/>
-        <location filename="../src/app/Settings.qml" line="145"/>
-        <location filename="../src/app/Settings.qml" line="153"/>
-        <location filename="../src/app/Settings.qml" line="275"/>
+        <location filename="../src/app/Settings.qml" line="141"/>
+        <location filename="../src/app/Settings.qml" line="149"/>
+        <location filename="../src/app/Settings.qml" line="157"/>
+        <location filename="../src/app/Settings.qml" line="285"/>
         <source>Off</source>
         <translation>Desactivado</translation>
     </message>
@@ -1063,8 +1070,8 @@
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="66"/>
-        <location filename="../src/app/Settings.qml" line="219"/>
-        <location filename="../src/app/Settings.qml" line="260"/>
+        <location filename="../src/app/Settings.qml" line="228"/>
+        <location filename="../src/app/Settings.qml" line="269"/>
         <source>Notifications</source>
         <translation>Notificaciones</translation>
     </message>
@@ -1095,7 +1102,7 @@
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="74"/>
-        <location filename="../src/app/Settings.qml" line="230"/>
+        <location filename="../src/app/Settings.qml" line="239"/>
         <source>Launcher</source>
         <translation>Lanzador</translation>
     </message>
@@ -1240,655 +1247,691 @@
         <translation>Días hacia adelante</translation>
     </message>
     <message>
+        <location filename="../src/app/Settings.qml" line="108"/>
+        <source>Google Calendar</source>
+        <translation>Google Calendar</translation>
+    </message>
+    <message>
         <location filename="../src/app/Settings.qml" line="109"/>
+        <source>Sync every (minutes)</source>
+        <translation>Sincronizar cada (minutos)</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="110"/>
+        <source>0: only after changes and with Sync now</source>
+        <translation>0: solo tras cambios y con Sincronizar ahora</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="113"/>
         <source>Weather</source>
         <translation>Clima</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="110"/>
+        <location filename="../src/app/Settings.qml" line="114"/>
         <source>Forecast</source>
         <translation>Pronóstico</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="111"/>
+        <location filename="../src/app/Settings.qml" line="115"/>
         <source>City</source>
         <translation>Ciudad</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="111"/>
+        <location filename="../src/app/Settings.qml" line="115"/>
         <source>empty: no weather</source>
         <translation>vacío: sin clima</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="112"/>
+        <location filename="../src/app/Settings.qml" line="116"/>
         <source>Units</source>
         <translation>Unidades</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="115"/>
-        <location filename="../src/app/Settings.qml" line="215"/>
+        <location filename="../src/app/Settings.qml" line="119"/>
+        <location filename="../src/app/Settings.qml" line="224"/>
         <source>Alerts</source>
         <translation>Alertas</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="116"/>
+        <location filename="../src/app/Settings.qml" line="120"/>
         <source>Rain alert (%)</source>
         <translation>Aviso de lluvia (%)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="119"/>
+        <location filename="../src/app/Settings.qml" line="123"/>
         <source>System</source>
         <translation>Sistema</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="120"/>
+        <location filename="../src/app/Settings.qml" line="124"/>
         <source>Temperature alerts</source>
         <translation>Alertas de temperatura</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="121"/>
+        <location filename="../src/app/Settings.qml" line="125"/>
         <source>CPU alert (°C)</source>
         <translation>Alerta CPU (°C)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="122"/>
+        <location filename="../src/app/Settings.qml" line="126"/>
         <source>GPU alert (°C)</source>
         <translation>Alerta GPU (°C)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="123"/>
+        <location filename="../src/app/Settings.qml" line="127"/>
         <source>SSD alert (°C)</source>
         <translation>Alerta SSD (°C)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="125"/>
+        <location filename="../src/app/Settings.qml" line="129"/>
         <source>Updates</source>
         <translation>Actualizaciones</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="126"/>
+        <location filename="../src/app/Settings.qml" line="130"/>
         <source>Package manager</source>
         <translation>Gestor de paquetes</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="129"/>
+        <location filename="../src/app/Settings.qml" line="133"/>
         <source>Upgrade command</source>
         <translation>Comando de actualización</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="131"/>
+        <location filename="../src/app/Settings.qml" line="135"/>
         <source>Check every (minutes)</source>
         <translation>Revisar cada (minutos)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="134"/>
-        <source>Power modes</source>
-        <translation>Modos de energía</translation>
-    </message>
-    <message>
-        <location filename="../src/app/Settings.qml" line="135"/>
+        <location filename="../src/app/Settings.qml" line="139"/>
         <source>Power saver</source>
         <translation>Ahorro de energía</translation>
-    </message>
-    <message>
-        <location filename="../src/app/Settings.qml" line="136"/>
-        <location filename="../src/app/Settings.qml" line="144"/>
-        <location filename="../src/app/Settings.qml" line="152"/>
-        <source>Island animations</source>
-        <translation>Animaciones de la isla</translation>
-    </message>
-    <message>
-        <location filename="../src/app/Settings.qml" line="137"/>
-        <location filename="../src/app/Settings.qml" line="145"/>
-        <location filename="../src/app/Settings.qml" line="153"/>
-        <location filename="../src/app/Settings.qml" line="275"/>
-        <source>As configured</source>
-        <translation>Como está configurado</translation>
-    </message>
-    <message>
-        <location filename="../src/app/Settings.qml" line="138"/>
-        <location filename="../src/app/Settings.qml" line="146"/>
-        <location filename="../src/app/Settings.qml" line="154"/>
-        <source>Hyprland animations</source>
-        <translation>Animaciones de Hyprland</translation>
-    </message>
-    <message>
-        <location filename="../src/app/Settings.qml" line="139"/>
-        <location filename="../src/app/Settings.qml" line="147"/>
-        <location filename="../src/app/Settings.qml" line="155"/>
-        <source>Hyprland blur</source>
-        <translation>Desenfoque de Hyprland</translation>
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="140"/>
         <location filename="../src/app/Settings.qml" line="148"/>
         <location filename="../src/app/Settings.qml" line="156"/>
-        <source>Hyprland shadows</source>
-        <translation>Sombras de Hyprland</translation>
+        <source>Island animations</source>
+        <translation>Animaciones de la isla</translation>
     </message>
     <message>
         <location filename="../src/app/Settings.qml" line="141"/>
         <location filename="../src/app/Settings.qml" line="149"/>
         <location filename="../src/app/Settings.qml" line="157"/>
+        <location filename="../src/app/Settings.qml" line="285"/>
+        <source>As configured</source>
+        <translation>Como está configurado</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="142"/>
+        <location filename="../src/app/Settings.qml" line="150"/>
+        <location filename="../src/app/Settings.qml" line="158"/>
+        <source>Hyprland animations</source>
+        <translation>Animaciones de Hyprland</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="143"/>
+        <location filename="../src/app/Settings.qml" line="151"/>
+        <location filename="../src/app/Settings.qml" line="159"/>
+        <source>Hyprland blur</source>
+        <translation>Desenfoque de Hyprland</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="144"/>
+        <location filename="../src/app/Settings.qml" line="152"/>
+        <location filename="../src/app/Settings.qml" line="160"/>
+        <source>Hyprland shadows</source>
+        <translation>Sombras de Hyprland</translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="145"/>
+        <location filename="../src/app/Settings.qml" line="153"/>
+        <location filename="../src/app/Settings.qml" line="161"/>
         <source>Commands on entering</source>
         <translation>Comandos al entrar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="143"/>
+        <location filename="../src/app/Settings.qml" line="147"/>
         <source>Balanced</source>
         <translation>Equilibrado</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="151"/>
+        <location filename="../src/app/Settings.qml" line="155"/>
         <source>Performance</source>
         <translation>Rendimiento</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="159"/>
-        <source>Each power profile (quick settings) can turn effects off while it is active. &quot;As configured&quot; leaves your Hyprland and island config alone; the island puts every value back when you leave the profile.</source>
-        <translation>Cada perfil de energía (ajustes rápidos) puede apagar efectos mientras está activo. &quot;Como está configurado&quot; deja tu configuración de Hyprland y de la isla como está; la isla restaura cada valor al salir del perfil.</translation>
-    </message>
-    <message>
-        <location filename="../src/app/Settings.qml" line="160"/>
+        <location filename="../src/app/Settings.qml" line="169"/>
         <source>Screenshots &amp;&amp; wallpaper</source>
         <translation>Capturas y fondo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="161"/>
-        <location filename="../src/app/Settings.qml" line="242"/>
+        <location filename="../src/app/Settings.qml" line="170"/>
+        <location filename="../src/app/Settings.qml" line="251"/>
         <source>Screenshots</source>
         <translation>Capturas de pantalla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="162"/>
+        <location filename="../src/app/Settings.qml" line="171"/>
         <source>Screenshot folder</source>
         <translation>Carpeta de capturas</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="163"/>
+        <location filename="../src/app/Settings.qml" line="172"/>
         <source>Editor</source>
         <translation>Editor</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="165"/>
-        <location filename="../src/app/Settings.qml" line="247"/>
+        <location filename="../src/app/Settings.qml" line="174"/>
+        <location filename="../src/app/Settings.qml" line="256"/>
         <source>Wallpaper</source>
         <translation>Fondo de pantalla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="166"/>
+        <location filename="../src/app/Settings.qml" line="175"/>
         <source>Wallpaper folder</source>
         <translation>Carpeta de fondos</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="167"/>
+        <location filename="../src/app/Settings.qml" line="176"/>
         <source>Wallpaper backend</source>
         <translation>Backend del fondo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="127"/>
-        <location filename="../src/app/Settings.qml" line="168"/>
+        <location filename="../src/app/Settings.qml" line="131"/>
+        <location filename="../src/app/Settings.qml" line="177"/>
         <source>In use: %1</source>
         <translation>En uso: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="128"/>
-        <location filename="../src/app/Settings.qml" line="169"/>
+        <location filename="../src/app/Settings.qml" line="132"/>
+        <location filename="../src/app/Settings.qml" line="178"/>
         <source>Automatic</source>
         <translation>Automático</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="170"/>
-        <location filename="../src/app/Settings.qml" line="173"/>
+        <location filename="../src/app/Settings.qml" line="179"/>
+        <location filename="../src/app/Settings.qml" line="182"/>
         <source>Custom command</source>
         <translation>Comando propio</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="171"/>
+        <location filename="../src/app/Settings.qml" line="180"/>
         <source>Backend arguments</source>
         <translation>Argumentos del backend</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="174"/>
+        <location filename="../src/app/Settings.qml" line="183"/>
         <source>Run pywal after changing it</source>
         <translation>Ejecutar pywal al cambiarlo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="173"/>
+        <location filename="../src/app/Settings.qml" line="182"/>
         <source>%f = file</source>
         <translation>%f = archivo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="177"/>
+        <location filename="../src/app/Settings.qml" line="186"/>
         <source>Night light command</source>
         <translation>Comando de luz nocturna</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="177"/>
+        <location filename="../src/app/Settings.qml" line="186"/>
         <source>empty: reuse wlsunset&apos;s</source>
         <translation>vacío: reusar el de wlsunset</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="186"/>
+        <location filename="../src/app/Settings.qml" line="195"/>
         <source>Privacy</source>
         <translation>Privacidad</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="188"/>
+        <location filename="../src/app/Settings.qml" line="197"/>
         <source>Show microphone use</source>
         <translation>Mostrar uso del micrófono</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="189"/>
+        <location filename="../src/app/Settings.qml" line="198"/>
         <source>Show camera use</source>
         <translation>Mostrar uso de la cámara</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="190"/>
+        <location filename="../src/app/Settings.qml" line="199"/>
         <source>Show screen sharing</source>
         <translation>Mostrar pantalla compartida</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="187"/>
+        <location filename="../src/app/Settings.qml" line="196"/>
         <source>The privacy indicator shows which apps use these devices.</source>
         <translation>El indicador de privacidad muestra qué apps usan estos dispositivos.</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="199"/>
+        <location filename="../src/app/Settings.qml" line="208"/>
         <source>Show browser downloads</source>
         <translation>Mostrar descargas del navegador</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="200"/>
+        <location filename="../src/app/Settings.qml" line="209"/>
         <source>Downloads folder</source>
         <translation>Carpeta de descargas</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="201"/>
+        <location filename="../src/app/Settings.qml" line="210"/>
         <source>empty: your downloads folder</source>
         <translation>vacío: tu carpeta de descargas</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="204"/>
+        <location filename="../src/app/Settings.qml" line="213"/>
         <source>Show progress apps report</source>
         <translation>Mostrar el progreso que informan las apps</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="205"/>
+        <location filename="../src/app/Settings.qml" line="214"/>
         <source>Chromium downloads, file copies…</source>
         <translation>Descargas de Chromium, copias de archivos…</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="207"/>
+        <location filename="../src/app/Settings.qml" line="216"/>
         <source>island-dl URL downloads a file with its progress in the island; scripts can show their own with islandctl push.</source>
         <translation>island-dl URL descarga un archivo mostrando el progreso en la isla; tus scripts pueden mostrar el suyo con islandctl push.</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="208"/>
+        <location filename="../src/app/Settings.qml" line="217"/>
         <source>Priorities</source>
         <translation>Prioridades</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="210"/>
+        <location filename="../src/app/Settings.qml" line="219"/>
         <source>Privacy indicator</source>
         <translation>Indicador de privacidad</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="193"/>
-        <location filename="../src/app/Settings.qml" line="212"/>
+        <location filename="../src/app/Settings.qml" line="202"/>
+        <location filename="../src/app/Settings.qml" line="221"/>
         <source>Live activities</source>
         <translation>Live activities</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="213"/>
+        <location filename="../src/app/Settings.qml" line="222"/>
         <source>Media</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="211"/>
+        <location filename="../src/app/Settings.qml" line="220"/>
         <source>Upcoming event</source>
         <translation>Próximo evento</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="220"/>
+        <location filename="../src/app/Settings.qml" line="229"/>
         <source>Rain alert</source>
         <translation>Alerta de lluvia</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="225"/>
+        <location filename="../src/app/Settings.qml" line="234"/>
         <source>Screenshot</source>
         <translation>Captura de pantalla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="224"/>
+        <location filename="../src/app/Settings.qml" line="233"/>
         <source>Volume and brightness</source>
         <translation>Volumen y brillo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="218"/>
+        <location filename="../src/app/Settings.qml" line="227"/>
         <source>Low battery</source>
         <translation>Batería baja</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="217"/>
+        <location filename="../src/app/Settings.qml" line="226"/>
         <source>Overheating</source>
         <translation>Temperatura alta</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="216"/>
+        <location filename="../src/app/Settings.qml" line="225"/>
         <source>Shell errors</source>
         <translation>Errores de la isla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="227"/>
+        <location filename="../src/app/Settings.qml" line="236"/>
         <source>The highest priority takes the pill and the next one the bubble beside it. Critical notifications and menus always come first.</source>
         <translation>La de mayor prioridad ocupa la píldora y la siguiente, la burbuja de al lado. Las notificaciones críticas y los menús siempre van primero.</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="228"/>
+        <location filename="../src/app/Settings.qml" line="237"/>
         <source>Keybindings</source>
         <translation>Atajos de teclado</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="234"/>
-        <location filename="../src/app/Settings.qml" line="269"/>
+        <location filename="../src/app/Settings.qml" line="243"/>
+        <location filename="../src/app/Settings.qml" line="279"/>
         <source>Power menu</source>
         <translation>Menú de apagado</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="231"/>
+        <location filename="../src/app/Settings.qml" line="240"/>
         <source>Quick settings</source>
         <translation>Ajustes rápidos</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="233"/>
+        <location filename="../src/app/Settings.qml" line="242"/>
         <source>Media player</source>
         <translation>Reproductor</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="238"/>
+        <location filename="../src/app/Settings.qml" line="247"/>
         <source>Expand the island</source>
         <translation>Expandir la isla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="239"/>
+        <location filename="../src/app/Settings.qml" line="248"/>
         <source>Collapse the island</source>
         <translation>Contraer la isla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="248"/>
+        <location filename="../src/app/Settings.qml" line="257"/>
         <source>Wallpaper picker</source>
         <translation>Selector de fondos</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="249"/>
+        <location filename="../src/app/Settings.qml" line="258"/>
         <source>Random wallpaper</source>
         <translation>Fondo aleatorio</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="243"/>
+        <location filename="../src/app/Settings.qml" line="252"/>
         <source>Screenshot of a region</source>
         <translation>Captura de una región</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="244"/>
+        <location filename="../src/app/Settings.qml" line="253"/>
         <source>Screenshot of a window</source>
         <translation>Captura de una ventana</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="245"/>
+        <location filename="../src/app/Settings.qml" line="254"/>
         <source>Screenshot of the screen</source>
         <translation>Captura de la pantalla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="261"/>
+        <location filename="../src/app/Settings.qml" line="270"/>
         <source>Do not disturb</source>
         <translation>No molestar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="262"/>
+        <location filename="../src/app/Settings.qml" line="272"/>
         <source>Clear notifications</source>
         <translation>Borrar notificaciones</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="235"/>
+        <location filename="../src/app/Settings.qml" line="244"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="130"/>
+        <location filename="../src/app/Settings.qml" line="134"/>
         <source>empty: &lt;manager&gt; -Syu</source>
         <translation>vacío: &lt;gestor&gt; -Syu</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="176"/>
+        <location filename="../src/app/Settings.qml" line="185"/>
         <source>Night light</source>
         <translation>Luz nocturna</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="185"/>
+        <location filename="../src/app/Settings.qml" line="194"/>
         <source>The tray opens from the bubble beside the pill, islandctl tray or the tile in quick settings. Apps that started before the island show up once they restart.</source>
         <translation>La bandeja se abre desde la burbuja junto a la píldora, con islandctl tray o con el tile en ajustes rápidos. Las apps abiertas antes que la isla aparecen al reiniciarlas.</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="187"/>
+        <location filename="../src/app/Settings.qml" line="196"/>
         <source>Indicator</source>
         <translation>Indicador</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="195"/>
+        <location filename="../src/app/Settings.qml" line="204"/>
         <source>Show live activities</source>
         <translation>Mostrar live activities</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="196"/>
+        <location filename="../src/app/Settings.qml" line="205"/>
         <source>Also a tile in quick settings</source>
         <translation>También en ajustes rápidos</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="198"/>
+        <location filename="../src/app/Settings.qml" line="207"/>
         <source>Downloads</source>
         <translation>Descargas</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="203"/>
+        <location filename="../src/app/Settings.qml" line="212"/>
         <source>Apps</source>
         <translation>Apps</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="209"/>
+        <location filename="../src/app/Settings.qml" line="218"/>
         <source>Ongoing</source>
         <translation>En curso</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="221"/>
+        <location filename="../src/app/Settings.qml" line="230"/>
         <source>Tray (below 0: only the bubble)</source>
         <translation>Bandeja (bajo 0: solo la burbuja)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="223"/>
+        <location filename="../src/app/Settings.qml" line="232"/>
         <source>Feedback</source>
         <translation>Respuesta a tus acciones</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="229"/>
+        <location filename="../src/app/Settings.qml" line="238"/>
         <source>Menus</source>
         <translation>Menús</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="180"/>
-        <location filename="../src/app/Settings.qml" line="232"/>
+        <location filename="../src/app/Settings.qml" line="189"/>
+        <location filename="../src/app/Settings.qml" line="241"/>
         <source>System tray</source>
         <translation>Bandeja del sistema</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="181"/>
+        <location filename="../src/app/Settings.qml" line="138"/>
+        <source>Power &amp;&amp; game modes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="163"/>
+        <location filename="../src/app/Settings.qml" line="271"/>
+        <source>Game mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="164"/>
+        <source>Turn on while a game is fullscreen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="165"/>
+        <source>Game window classes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="166"/>
+        <source>* wildcards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="168"/>
+        <source>Game mode (quick settings, islandctl gamemode) turns Hyprland&apos;s blur, shadows, glow and animations off, makes inactive windows opaque, and hides the island over fullscreen windows so Hyprland can show them directly. Everything goes back when it ends. Each power profile (quick settings) can turn effects off while it is active. &quot;As configured&quot; leaves your Hyprland and island config alone; the island puts every value back when you leave the profile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/app/Settings.qml" line="190"/>
         <source>Attention</source>
         <translation>Atención</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="182"/>
+        <location filename="../src/app/Settings.qml" line="191"/>
         <source>Expand when an app wants attention</source>
         <translation>Expandir cuando una app pide atención</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="183"/>
+        <location filename="../src/app/Settings.qml" line="192"/>
         <source>a new message in Discord, WhatsApp…</source>
         <translation>un mensaje nuevo en Discord, WhatsApp…</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="237"/>
+        <location filename="../src/app/Settings.qml" line="246"/>
         <source>Island</source>
         <translation>Isla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="240"/>
+        <location filename="../src/app/Settings.qml" line="249"/>
         <source>Reload the island</source>
         <translation>Recargar la isla</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="251"/>
+        <location filename="../src/app/Settings.qml" line="260"/>
         <source>Media and volume</source>
         <translation>Multimedia y volumen</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="252"/>
+        <location filename="../src/app/Settings.qml" line="261"/>
         <source>Play or pause</source>
         <translation>Reproducir o pausar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="253"/>
+        <location filename="../src/app/Settings.qml" line="262"/>
         <source>Next track</source>
         <translation>Pista siguiente</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="254"/>
+        <location filename="../src/app/Settings.qml" line="263"/>
         <source>Previous track</source>
         <translation>Pista anterior</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="255"/>
+        <location filename="../src/app/Settings.qml" line="264"/>
         <source>Volume up</source>
         <translation>Subir volumen</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="256"/>
+        <location filename="../src/app/Settings.qml" line="265"/>
         <source>Volume down</source>
         <translation>Bajar volumen</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="257"/>
+        <location filename="../src/app/Settings.qml" line="266"/>
         <source>Mute</source>
         <translation>Silenciar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="258"/>
+        <location filename="../src/app/Settings.qml" line="267"/>
         <source>Mute the microphone</source>
         <translation>Silenciar el micrófono</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="264"/>
+        <location filename="../src/app/Settings.qml" line="274"/>
         <source>The island adds these binds to Hyprland while it runs; any other bind on the same keys is replaced. Recording pauses Hyprland&apos;s binds until you press a key, or Esc to cancel.</source>
         <translation>La isla registra estos atajos en Hyprland mientras está abierta y reemplaza cualquier otro atajo en las mismas teclas. Al grabar, los atajos de Hyprland se pausan hasta que presiones una combinación, o Esc para cancelar.</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="265"/>
+        <location filename="../src/app/Settings.qml" line="275"/>
         <source>Power</source>
         <translation>Energía</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="266"/>
+        <location filename="../src/app/Settings.qml" line="276"/>
         <source>Lock</source>
         <translation>Bloqueo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="267"/>
+        <location filename="../src/app/Settings.qml" line="277"/>
         <source>Lock command</source>
         <translation>Comando de bloqueo</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="270"/>
+        <location filename="../src/app/Settings.qml" line="280"/>
         <source>Hold to confirm (ms)</source>
         <translation>Mantener para confirmar (ms)</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="275"/>
+        <location filename="../src/app/Settings.qml" line="285"/>
         <source>On</source>
         <translation>Activado</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="366"/>
+        <location filename="../src/app/Settings.qml" line="376"/>
         <source>Search settings</source>
         <translation>Buscar ajustes</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="451"/>
+        <location filename="../src/app/Settings.qml" line="461"/>
         <source>No settings match</source>
         <translation>Ningún ajuste coincide</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="492"/>
+        <location filename="../src/app/Settings.qml" line="502"/>
         <source>Hyprland is not running: these keys are not bound.</source>
         <translation>Hyprland no está corriendo: estos atajos no están registrados.</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="493"/>
+        <location filename="../src/app/Settings.qml" line="503"/>
         <source>Hyprland refused some binds:</source>
         <translation>Hyprland rechazó algunos atajos:</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="551"/>
+        <location filename="../src/app/Settings.qml" line="561"/>
         <source>Replaces a bind from your Hyprland config</source>
         <translation>Reemplaza un atajo de tu config de Hyprland</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="710"/>
+        <location filename="../src/app/Settings.qml" line="720"/>
         <source>Press the keys…</source>
         <translation>Presiona las teclas…</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="712"/>
-        <location filename="../src/app/Settings.qml" line="798"/>
+        <location filename="../src/app/Settings.qml" line="722"/>
+        <location filename="../src/app/Settings.qml" line="808"/>
         <source>Not set</source>
         <translation>Sin asignar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="728"/>
+        <location filename="../src/app/Settings.qml" line="738"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="728"/>
+        <location filename="../src/app/Settings.qml" line="738"/>
         <source>Record</source>
         <translation>Grabar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="744"/>
+        <location filename="../src/app/Settings.qml" line="754"/>
         <source>Remove</source>
         <translation>Quitar</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="756"/>
+        <location filename="../src/app/Settings.qml" line="766"/>
         <source>None</source>
         <translation>Ninguno</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="782"/>
+        <location filename="../src/app/Settings.qml" line="792"/>
         <source>Play</source>
         <translation>Reproducir</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="797"/>
+        <location filename="../src/app/Settings.qml" line="807"/>
         <source>No apps installed</source>
         <translation>Ninguna app instalada</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="816"/>
+        <location filename="../src/app/Settings.qml" line="826"/>
         <source>comma separated</source>
         <translation>separadas por comas</translation>
     </message>
     <message>
-        <location filename="../src/app/Settings.qml" line="851"/>
+        <location filename="../src/app/Settings.qml" line="861"/>
         <source>Open config.toml</source>
         <translation>Abrir config.toml</translation>
     </message>
@@ -1896,79 +1939,232 @@
 <context>
     <name>SettingsCalendar</name>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="55"/>
-        <location filename="../src/app/SettingsCalendar.qml" line="427"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="56"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="586"/>
         <source>All day</source>
         <translation>Todo el día</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="56"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="57"/>
         <source>All day, until %1</source>
         <translation>Todo el día, hasta el %1</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="93"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="68"/>
+        <source>Could not delete the event.</source>
+        <translation>No se pudo borrar el evento.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="103"/>
         <source>Today</source>
         <translation>Hoy</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="102"/>
-        <location filename="../src/app/SettingsCalendar.qml" line="385"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="112"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="544"/>
         <source>New event</source>
         <translation>Nuevo evento</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="192"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="203"/>
         <source>+%1 more</source>
         <translation>+%1 más</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="227"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="239"/>
         <source>No events. Double-click a day to add one.</source>
         <translation>Sin eventos. Haz doble clic en un día para agregar uno.</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="340"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="354"/>
+        <source>Read-only calendar</source>
+        <translation>Calendario de solo lectura</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="364"/>
+        <source>Edit</source>
+        <translation>Editar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="372"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="400"/>
+        <source>Delete</source>
+        <translation>Borrar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="379"/>
         <source>Open the .ics file</source>
         <translation>Abrir el archivo .ics</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="398"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="390"/>
+        <source>Delete this event or the whole series?</source>
+        <translation>¿Borrar este evento o toda la serie?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="391"/>
+        <source>Delete this event?</source>
+        <translation>¿Borrar este evento?</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="400"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="623"/>
+        <source>This event</source>
+        <translation>Este evento</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="405"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="628"/>
+        <source>All events</source>
+        <translation>Todos los eventos</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="544"/>
+        <source>Edit event</source>
+        <translation>Editar evento</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="557"/>
         <source>Title</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="433"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="594"/>
+        <source>Location</source>
+        <translation>Lugar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="601"/>
+        <source>Notes</source>
+        <translation>Notas</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="609"/>
         <source>Calendar</source>
         <translation>Calendario</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="437"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="613"/>
         <source>Local</source>
         <translation>Local</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="451"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="653"/>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="663"/>
+        <source>Google account</source>
+        <translation>Cuenta de Google</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="689"/>
+        <source>Reading the keyring…</source>
+        <translation>Leyendo el llavero…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="697"/>
+        <source>Sync your Google calendars both ways: their events show up here, and what you add, edit or delete here goes to Google.</source>
+        <translation>Sincroniza tus calendarios de Google en ambos sentidos: sus eventos aparecen aquí, y lo que añadas, edites o borres aquí llega a Google.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="703"/>
+        <source>It needs your own OAuth client: a Desktop app client from the Google Cloud console, with the Google Calendar API and the CalDAV API enabled. The README explains it step by step.</source>
+        <translation>Necesita tu propio cliente OAuth: un cliente de tipo App de escritorio de la consola de Google Cloud, con la API de Google Calendar y la API de CalDAV activadas. El README lo explica paso a paso.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="712"/>
+        <source>Client ID</source>
+        <translation>ID de cliente</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="719"/>
+        <source>Client secret</source>
+        <translation>Secreto de cliente</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="727"/>
+        <source>Connect with Google</source>
+        <translation>Conectar con Google</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="747"/>
+        <source>Sign in to Google in your browser…</source>
+        <translation>Inicia sesión en Google en tu navegador…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="752"/>
+        <source>Open the page again</source>
+        <translation>Abrir la página otra vez</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="778"/>
+        <source>Syncing…</source>
+        <translation>Sincronizando…</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="780"/>
+        <source>Synced at %1</source>
+        <translation>Sincronizado a las %1</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="781"/>
+        <source>Not synced yet</source>
+        <translation>Aún sin sincronizar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="787"/>
+        <source>Sync now</source>
+        <translation>Sincronizar ahora</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="794"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="813"/>
+        <source>Disconnect</source>
+        <translation>Desconectar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="804"/>
+        <source>Disconnecting removes the copies on this computer; your events stay in Google. Changes not synced yet are lost.</source>
+        <translation>Desconectar borra las copias de este ordenador; tus eventos se quedan en Google. Se pierden los cambios aún no sincronizados.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="835"/>
+        <source>read only</source>
+        <translation>solo lectura</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="396"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="648"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="757"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="809"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="457"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="621"/>
+        <source>Change</source>
+        <translation>Cambiar</translation>
+    </message>
+    <message>
+        <location filename="../src/app/SettingsCalendar.qml" line="653"/>
         <source>Add</source>
         <translation>Agregar</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="469"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="493"/>
         <source>The event needs a title.</source>
         <translation>El evento necesita un título.</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="474"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="498"/>
         <source>Check the date and times.</source>
         <translation>Revisa la fecha y las horas.</translation>
     </message>
     <message>
-        <location filename="../src/app/SettingsCalendar.qml" line="480"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="505"/>
+        <location filename="../src/app/SettingsCalendar.qml" line="519"/>
         <source>Could not save the event.</source>
         <translation>No se pudo guardar el evento.</translation>
     </message>
@@ -2211,6 +2407,110 @@
         <location filename="../activities/WifiList.qml" line="169"/>
         <source>Other network…</source>
         <translation>Otra red…</translation>
+    </message>
+</context>
+<context>
+    <name>island::GoogleCalendar</name>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="111"/>
+        <source>Nobody signed in within 5 minutes.</source>
+        <translation>Nadie inició sesión en 5 minutos.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="203"/>
+        <source>Couldn&apos;t read the keyring: %1</source>
+        <translation>No se pudo leer el llavero: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="225"/>
+        <source>Couldn&apos;t save to the keyring, so you&apos;ll have to connect again next time: %1</source>
+        <translation>No se pudo guardar en el llavero, así que tendrás que conectar otra vez la próxima vez: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="235"/>
+        <source>Both the client ID and the client secret are needed.</source>
+        <translation>Hacen falta el ID y el secreto de cliente.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="241"/>
+        <source>Couldn&apos;t listen for Google&apos;s answer: %1</source>
+        <translation>No se pudo esperar la respuesta de Google: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="293"/>
+        <source>Island Shell is connected to Google Calendar. You can close this tab.</source>
+        <translation>Island Shell está conectado a Google Calendar. Puedes cerrar esta pestaña.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="294"/>
+        <source>Google Calendar was not connected. You can close this tab.</source>
+        <translation>Google Calendar no se conectó. Puedes cerrar esta pestaña.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="302"/>
+        <source>Access was denied in the browser.</source>
+        <translation>Se denegó el acceso en el navegador.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="303"/>
+        <source>Google answered with an error: %1</source>
+        <translation>Google respondió con un error: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="323"/>
+        <source>Google didn&apos;t accept the sign-in: %1</source>
+        <translation>Google no aceptó el inicio de sesión: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="329"/>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="447"/>
+        <source>Google didn&apos;t give access to your calendars: on the consent screen, tick the box for seeing and editing your calendars, then connect again.</source>
+        <translation>Google no dio acceso a tus calendarios: en la pantalla de consentimiento marca la casilla para ver y editar tus calendarios, y conecta otra vez.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="433"/>
+        <source>Google no longer accepts this connection (%1). Connect again.</source>
+        <translation>Google ya no acepta esta conexión (%1). Conecta otra vez.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="438"/>
+        <source>Couldn&apos;t reach Google: %1</source>
+        <translation>No se pudo contactar con Google: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="567"/>
+        <source>Couldn&apos;t list the calendars (%1)%2</source>
+        <translation>No se pudo obtener la lista de calendarios (%1)%2</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="626"/>
+        <source>Couldn&apos;t create %1</source>
+        <translation>No se pudo crear %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="648"/>
+        <source>Couldn&apos;t sync %1 (%2)%3</source>
+        <translation>No se pudo sincronizar %1 (%2)%3</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="650"/>
+        <source>: is the CalDAV API enabled for your client?</source>
+        <translation>: ¿está activada la API de CalDAV en tu cliente?</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="711"/>
+        <source>Couldn&apos;t download events (%1)</source>
+        <translation>No se pudieron descargar los eventos (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="746"/>
+        <source>Google refused a change to %1 (%2)%3</source>
+        <translation>Google rechazó un cambio en %1 (%2)%3</translation>
+    </message>
+    <message>
+        <location filename="../src/services/calendar/googlecalendar.cpp" line="767"/>
+        <source>Couldn&apos;t delete %1 on Google (%2)</source>
+        <translation>No se pudo borrar %1 en Google (%2)</translation>
     </message>
 </context>
 <context>

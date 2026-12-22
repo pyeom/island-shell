@@ -239,19 +239,26 @@ ConfigData parseConfig(std::string_view text, std::vector<std::string>& errors) 
 
     if (const auto* t = cfg.raw["calendar"].as_table()) {
         auto& c = cfg.calendar;
-        if (const auto* node = t->get("paths")) {
+        const auto readStrings = [&](const char* key, std::vector<std::string>& out) {
+            const auto* node = t->get(key);
+            if (!node)
+                return;
+            const auto name = std::string("calendar.") + key;
             if (const auto* arr = node->as_array()) {
-                c.paths.clear();
+                out.clear();
                 for (const auto& item : *arr) {
                     if (const auto v = item.value<std::string>())
-                        c.paths.push_back(*v);
+                        out.push_back(*v);
                     else
-                        errors.emplace_back("calendar.paths: expected strings");
+                        errors.emplace_back(name + ": expected strings");
                 }
             } else {
-                errors.emplace_back("calendar.paths: expected an array of strings");
+                errors.emplace_back(name + ": expected an array of strings");
             }
-        }
+        };
+        readStrings("paths", c.paths);
+        readStrings("google_hidden", c.googleHidden);
+        readInt(*t, "calendar", "google_interval", c.googleInterval, 0, 1440, errors);
         readInt(*t, "calendar", "days", c.days, 1, 730, errors);
         readInt(*t, "calendar", "reminder_minutes", c.reminderMinutes, 0, 1440, errors);
         readString(*t, "calendar", "default", c.defaultCalendar, {}, errors);
@@ -371,6 +378,11 @@ ConfigData parseConfig(std::string_view text, std::vector<std::string>& errors) 
             readString(*t, section, "hyprland_shadows", m.hyprShadows, {"keep", "on", "off"}, errors);
             readStringList(*t, section, "commands", m.commands, errors);
         }
+    }
+
+    if (const auto* t = cfg.raw["game_mode"].as_table()) {
+        readBool(*t, "game_mode", "auto", cfg.gameMode.automatic, errors);
+        readStringList(*t, "game_mode", "classes", cfg.gameMode.classes, errors);
     }
 
     if (const auto* t = cfg.raw["power"].as_table()) {
