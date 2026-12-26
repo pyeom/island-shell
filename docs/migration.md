@@ -56,8 +56,9 @@ it at startup, so:
 
 - If something already owns the name when island-shell starts (check with
   `busctl --user status org.freedesktop.Notifications`), the island shows
-  "notifications: ... is owned by ...". Stop that program and run
-  `pkill island-shell` (island-shell-run restarts it).
+  "notifications: ... is owned by ...". Stop that program, then stop the
+  island with `pkill island-shell` and start `island-shell-run` again. A
+  `pkill` is a clean stop, so nothing restarts it on its own.
 
 ## 3. Keybinds
 

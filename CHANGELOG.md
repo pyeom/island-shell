@@ -6,6 +6,9 @@ listed here.
 ## Unreleased
 
 ### Added
+- `island-shell-run` logs every exit of the shell (status, signal, uptime)
+  and the signals it gets itself, and sends the shell's output to the journal
+  when not run from a terminal (`journalctl -t island-shell`).
 - Google Calendar, synced both ways (settings window → Calendar → Google
   account): OAuth with your own Desktop app client (loopback and PKCE),
   the client and refresh token in the keyring (qtkeychain, Secret

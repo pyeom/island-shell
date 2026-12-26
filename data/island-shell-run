@@ -7,6 +7,10 @@
 #
 # Stops when the shell exits normally, is already running, or is stopped with
 # SIGTERM/SIGINT. Gives up after 5 crashes within a minute.
+#
+# Every exit is logged, and the shell's own output goes to the journal unless
+# run from a terminal:
+#   journalctl -b -t island-shell-run -t island-shell
 
 set -u
 
@@ -21,18 +25,51 @@ log() {
     printf 'island-shell-run: %s\n' "$*" >&2
 }
 
-trap 'kill -TERM "$child" 2>/dev/null; wait "$child"; exit 0' TERM INT
+# How a run ended, for the log: "status 143 (SIGTERM) after 3600s".
+describe() {
+    local name=""
+    if (($1 > 128)); then
+        name=$(kill -l "$1" 2>/dev/null) && name=" (SIG$name)"
+    fi
+    printf 'status %d%s after %ds' "$1" "$name" $((SECONDS - started))
+}
+
+stop() {
+    log "got SIG$1, stopping the shell"
+    kill -TERM "$child" 2>/dev/null
+    wait "$child"
+    log "shell exited with $(describe $?)"
+    exit 0
+}
+
+child=""
+started=0
+trap 'stop TERM' TERM
+trap 'stop INT' INT
+# Log it, then die from it as before.
+trap 'log "got SIGHUP"; trap - HUP; kill -HUP $$' HUP
+
+# From a terminal the shell's output stays there; otherwise (compositor
+# autostart, usually /dev/null) send it to the journal. systemd-cat execs the
+# shell, so $child is still its PID.
+run=(island-shell)
+if [[ ! -t 2 && -S /run/systemd/journal/stdout ]] && command -v systemd-cat >/dev/null; then
+    run=(systemd-cat -t island-shell island-shell)
+fi
 
 while true; do
-    island-shell "$@" &
+    started=$SECONDS
+    "${run[@]}" "$@" &
     child=$!
     wait "$child"
     status=$?
 
     case $status in
-    0) exit 0 ;;                # quit on purpose
+    0 | 130 | 143)              # quit on purpose, SIGINT, SIGTERM
+        log "shell exited with $(describe "$status"), not restarting"
+        exit 0
+        ;;
     3) log "already running"; exit 0 ;;
-    130 | 143) exit 0 ;;        # SIGINT / SIGTERM
     esac
 
     now=$(date +%s)
@@ -44,9 +81,9 @@ while true; do
     crashes=("${recent[@]}")
 
     if ((${#crashes[@]} >= max_crashes)); then
-        log "crashed ${#crashes[@]} times in ${window}s, giving up (last status $status)"
+        log "crashed ${#crashes[@]} times in ${window}s, giving up (last $(describe "$status"))"
         exit 1
     fi
-    log "exited with status $status, restarting"
+    log "shell exited with $(describe "$status"), restarting"
     sleep $((${#crashes[@]}))
 done
